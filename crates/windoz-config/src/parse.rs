@@ -788,7 +788,7 @@ fn parse_layout_preset_defs(c: &mut Ctx, v: &Value, path: &str, defs: &mut Vec<L
 
 fn parse_app_workspace_memory(c: &mut Ctx, v: &Value, path: &str) -> AppWorkspaceMemory {
     let mut m = AppWorkspaceMemory {
-        enabled: false,
+        enabled: true,
         roaming_apps: Vec::new(),
     };
     let Some(t) = get_table(c, v, path) else {
@@ -797,7 +797,7 @@ fn parse_app_workspace_memory(c: &mut Ctx, v: &Value, path: &str) -> AppWorkspac
     for (k, val) in t {
         let p = key(path, k);
         match k.as_str() {
-            "enabled" => m.enabled = get_bool(c, val, &p).unwrap_or(false),
+            "enabled" => m.enabled = get_bool(c, val, &p).unwrap_or(true),
             "roaming-apps" => m.roaming_apps = get_string_array(c, val, &p).unwrap_or_default(),
             _ => unknown_key(c, &p, false),
         }

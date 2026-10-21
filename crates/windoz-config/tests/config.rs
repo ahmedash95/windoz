@@ -262,13 +262,11 @@ fn user_aerospace_config_parses_with_zero_errors_and_warnings() {
             fail_if_noop: false
         }
     );
-    // windoz-only features off in an AeroSpace config
+    // windoz-only features on (default) in an AeroSpace config
     assert!(
-        !c.remember_layout_presets
-            && !c.ignore_offscreen_windows
-            && !c.restore_workspaces_on_startup
+        c.remember_layout_presets && c.ignore_offscreen_windows && c.restore_workspaces_on_startup
     );
-    assert!(!c.remember_monitor_setups && !c.app_workspace_memory.enabled && !c.show_mode_hud);
+    assert!(c.remember_monitor_setups && c.app_workspace_memory.enabled && !c.show_mode_hud);
     assert_eq!(c.layout_presets, LayoutPreset::builtins());
 }
 
@@ -297,13 +295,11 @@ fn default_config_parses_and_is_config_default() {
         }]
     );
     assert_eq!(c.exec, ExecConfig::default());
-    // windoz-only features off, built-in presets available
+    // windoz-only features on (default), built-in presets available
     assert!(
-        !c.remember_layout_presets
-            && !c.ignore_offscreen_windows
-            && !c.restore_workspaces_on_startup
+        c.remember_layout_presets && c.ignore_offscreen_windows && c.restore_workspaces_on_startup
     );
-    assert!(!c.remember_monitor_setups && !c.app_workspace_memory.enabled && !c.show_mode_hud);
+    assert!(c.remember_monitor_setups && c.app_workspace_memory.enabled && !c.show_mode_hud);
     assert_eq!(
         c.layout_presets
             .iter()
@@ -1145,5 +1141,36 @@ fn orientation_resolution() {
     assert_eq!(
         resolve_orientation(&DefaultOrientation::Vertical, 1920.0, 1080.0),
         Orientation::Vertical
+    );
+}
+
+/// Regression: windoz's built-in workspace memory must not depend on opting in. A config with
+/// none of the windoz-only keys (like the AeroSpace default) gets them all on; explicit `false`
+/// still turns them off.
+#[test]
+fn windoz_memory_features_default_on() {
+    for src in [
+        DEFAULT_CONFIG_TOML,
+        "config-version = 2\n[mode.main.binding]\n",
+    ] {
+        let parsed = parse_config(src);
+        assert!(parsed.errors.is_empty(), "{:?}", parsed.errors);
+        let c = parsed.config;
+        assert!(c.restore_workspaces_on_startup);
+        assert!(c.remember_monitor_setups);
+        assert!(c.remember_layout_presets);
+        assert!(c.ignore_offscreen_windows);
+        assert!(c.app_workspace_memory.enabled);
+    }
+    assert!(Config::default().restore_workspaces_on_startup);
+
+    let off = parse_config(
+        "config-version = 2\nrestore-workspaces-on-startup = false\n[app-workspace-memory]\nroaming-apps = []\n[mode.main.binding]\n",
+    );
+    assert!(off.errors.is_empty(), "{:?}", off.errors);
+    assert!(!off.config.restore_workspaces_on_startup);
+    assert!(
+        off.config.app_workspace_memory.enabled,
+        "table without `enabled` keeps the default"
     );
 }

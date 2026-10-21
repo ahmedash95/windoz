@@ -275,12 +275,14 @@ impl Config {
             on_window_detected: Vec::new(),
             exec: ExecConfig::default(),
             layout_presets: LayoutPreset::builtins(),
-            remember_layout_presets: false,
-            ignore_offscreen_windows: false,
-            restore_workspaces_on_startup: false,
-            remember_monitor_setups: false,
+            // windoz's built-in replacements for the AeroSpace helper scripts are on unless a
+            // config turns them off: without them a restart loses every window's workspace.
+            remember_layout_presets: true,
+            ignore_offscreen_windows: true,
+            restore_workspaces_on_startup: true,
+            remember_monitor_setups: true,
             app_workspace_memory: AppWorkspaceMemory {
-                enabled: false,
+                enabled: true,
                 roaming_apps: Vec::new(),
             },
             show_mode_hud: false,
@@ -293,7 +295,7 @@ impl Config {
 
 impl Default for Config {
     /// Equivalent to parsing docs/reference/aerospace-0.21.3/default-config.toml (embedded),
-    /// with windoz-only features off.
+    /// with windoz-only features on.
     fn default() -> Self {
         let parsed = parse_config(DEFAULT_CONFIG_TOML);
         debug_assert!(

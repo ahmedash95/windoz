@@ -517,3 +517,35 @@ fn hot_plug_applies_the_remembered_setup() {
         vec!["1".to_string(), "D".to_string()]
     );
 }
+
+/// Regression: a config with none of the windoz-only keys (the AeroSpace default config, which
+/// "Open config" writes on first use) must still remember workspaces across restarts.
+#[test]
+fn restart_restores_workspaces_with_the_plain_default_config() {
+    fn start(persisted: Option<String>) -> Harness {
+        let mut h = Harness::with_config_and_state(windoz_config::DEFAULT_CONFIG_TOML, persisted);
+        h.start(
+            vec![laptop()],
+            apps(),
+            vec![
+                win(1, 100, "term"),
+                win(2, 200, "chrome"),
+                win(3, 100, "term 2"),
+            ],
+            Some(1),
+        );
+        h
+    }
+    let mut h = start(None);
+    h.ok("move-node-to-workspace --window-id 2 4");
+    h.ok("move-node-to-workspace --window-id 3 B");
+    let state = h
+        .persisted
+        .clone()
+        .expect("state persisted with the default config");
+
+    let h1 = start(Some(state));
+    assert_eq!(h1.workspace_of(1).as_deref(), Some("1"));
+    assert_eq!(h1.workspace_of(2).as_deref(), Some("4"));
+    assert_eq!(h1.workspace_of(3).as_deref(), Some("B"));
+}
