@@ -1,0 +1,12 @@
+[package]
+name = "windoz-tree"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+windoz-types.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+proptest.workspace = true

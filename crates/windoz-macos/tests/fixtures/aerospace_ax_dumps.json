@@ -1,0 +1,2893 @@
+[
+ {
+  "file": "1password.json5",
+  "bundle_id": "com.1password.1password",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Account Name \u2014 All Items \u2014 1Password",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 3746,
+  "app_focused_window_id": 3798,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "1password_large_type_window.json5",
+  "bundle_id": "com.1password.1password",
+  "activation_policy": "regular",
+  "window_level": "alwaysOnTopWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Item Name \u2014 field name \u2014 1Password",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 3789,
+  "app_focused_window_id": 3798,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "1password_mini_window.json5",
+  "bundle_id": "com.1password.1password",
+  "activation_policy": "regular",
+  "window_level": "alwaysOnTopWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Item Name \u2014 1Password",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 3798,
+  "app_focused_window_id": 3798,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "about_this_mac.json5",
+  "bundle_id": "com.apple.SystemProfiler",
+  "activation_policy": "accessory",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": false
+  },
+  "minimize_button": {
+   "enabled": false
+  },
+  "window_id": 4729,
+  "app_focused_window_id": 4729,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "alacritty_decorations_buttonless.json5",
+  "bundle_id": "org.alacritty",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "ta ~",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": "197",
+  "app_focused_window_id": 197,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "apple_calendar.json5",
+  "bundle_id": "com.apple.iCal",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Calendar",
+  "identifier": "CALMainWindow",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 4734,
+  "app_focused_window_id": 4734,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "apple_calendar_settings.json5",
+  "bundle_id": "com.apple.iCal",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "General",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": false
+  },
+  "minimize_button": {
+   "enabled": false
+  },
+  "window_id": 4740,
+  "app_focused_window_id": 4740,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "apple_followup_sign_in_to_a_new_device_confirmation.json5",
+  "bundle_id": "com.apple.FollowUpUI",
+  "activation_policy": "accessory",
+  "window_level": 25,
+  "subrole": "AXStandardWindow",
+  "title": "",
+  "identifier": "_NS:24",
+  "focused": false,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 4744,
+  "app_focused_window_id": 4744,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "apple_mail.json5",
+  "bundle_id": "com.apple.mail",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Inbox \u2013 REDACTED \u2013 Primary \u00b7 64 messages",
+  "identifier": "Mail.messageViewer.window.1",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 5005,
+  "app_focused_window_id": 5005,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "apple_mail_new_email.json5",
+  "bundle_id": "com.apple.mail",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "New Message",
+  "identifier": "_NS:41",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 4751,
+  "app_focused_window_id": 4751,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "apple_mail_settings.json5",
+  "bundle_id": "com.apple.mail",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Composing",
+  "identifier": "_NS:178",
+  "focused": true,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": false
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 4752,
+  "app_focused_window_id": 4752,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "archiveutility.json5",
+  "bundle_id": "com.apple.archiveutility",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Archive Utility",
+  "identifier": "_NS:8",
+  "focused": true,
+  "main": true,
+  "close_button": {
+   "enabled": false
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 18884,
+  "app_focused_window_id": 18884,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "brave.json5",
+  "bundle_id": "com.brave.Browser",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "New tab - Brave",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 2607,
+  "app_focused_window_id": 2607,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "brave_pip.json5",
+  "bundle_id": "com.brave.Browser",
+  "activation_policy": "regular",
+  "window_level": "alwaysOnTopWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Picture-in-picture",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": false
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": false
+  },
+  "minimize_button": {
+   "enabled": false
+  },
+  "window_id": 2626,
+  "app_focused_window_id": 2626,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "calculator.json5",
+  "bundle_id": "com.apple.calculator",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Calculator",
+  "identifier": "main",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": false
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 14642,
+  "app_focused_window_id": 14642,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "choose_1_5_0.json5",
+  "bundle_id": null,
+  "activation_policy": "accessory",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 4753,
+  "app_focused_window_id": 4753,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "chrome.json5",
+  "bundle_id": "com.google.Chrome",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "New Tab - Google Chrome",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 14057,
+  "app_focused_window_id": 14057,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "chrome_choose_what_to_share_popup.json5",
+  "bundle_id": "com.google.Chrome",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXUnknown",
+  "title": "Choose what to share with meet.google.com",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 19097,
+  "app_focused_window_id": 19097,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "chrome_extensions_popup.json5",
+  "bundle_id": "com.google.Chrome",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXUnknown",
+  "title": "",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 14076,
+  "app_focused_window_id": 14076,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "chrome_find_in_page.json5",
+  "bundle_id": "com.google.Chrome",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXUnknown",
+  "title": "Find in page\n    New Tab",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 14403,
+  "app_focused_window_id": 14403,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "chrome_pip.json5",
+  "bundle_id": "com.google.Chrome",
+  "activation_policy": "regular",
+  "window_level": "alwaysOnTopWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Picture-in-picture",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 14413,
+  "app_focused_window_id": 14413,
+  "expected_type": "popup",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "chrome_sharing_is_in_progress_popup.json5",
+  "bundle_id": "com.google.Chrome",
+  "activation_policy": "regular",
+  "window_level": 25,
+  "subrole": "AXUnknown",
+  "title": "meet.google.com is sharing a window.",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 920,
+  "app_focused_window_id": 913,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "cleanshotx_monitor_1.json5",
+  "bundle_id": "pl.maketheweb.cleanshotx",
+  "activation_policy": "accessory",
+  "window_level": 103,
+  "subrole": "AXStandardWindow",
+  "title": "",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 70857,
+  "app_focused_window_id": 70857,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "cleanshotx_monitor_2.json5",
+  "bundle_id": "pl.maketheweb.cleanshotx",
+  "activation_policy": "accessory",
+  "window_level": 103,
+  "subrole": "AXStandardWindow",
+  "title": "",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 70860,
+  "app_focused_window_id": 70857,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "codex.json5",
+  "bundle_id": "com.openai.codex",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Codex",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 23883,
+  "app_focused_window_id": 23883,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "codex_pet_window.json5",
+  "bundle_id": "com.openai.codex",
+  "activation_policy": "regular",
+  "window_level": "alwaysOnTopWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Codex",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 25375,
+  "app_focused_window_id": 23883,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "drracket.json5",
+  "bundle_id": "org.racket-lang.DrRacket",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Untitled - DrRacket",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 18469,
+  "app_focused_window_id": 18469,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "emacs.json5",
+  "bundle_id": "org.gnu.Emacs",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "*doom* \u2013 Doom Emacs  \u2014  (109 \u00d7 67)",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 86039,
+  "app_focused_window_id": 86039,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "emacs_child_frame_corfu.json5",
+  "bundle_id": "org.gnu.Emacs",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXFloatingWindow",
+  "title": "EmacsCorfuGUI",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 78635,
+  "app_focused_window_id": 78408,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "emacs_child_frame_posframe.json5",
+  "bundle_id": "org.gnu.Emacs",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXFloatingWindow",
+  "title": "posframe",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 78636,
+  "app_focused_window_id": 78408,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "finder.json5",
+  "bundle_id": "com.apple.finder",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "/Users/bobko",
+  "identifier": "FinderWindow",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 14283,
+  "app_focused_window_id": 14283,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "finder_quick_look.json5",
+  "bundle_id": "com.apple.finder",
+  "activation_policy": "regular",
+  "window_level": "alwaysOnTopWindow",
+  "subrole": "Quick Look",
+  "title": "Quick Look",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": null,
+  "window_id": 3126,
+  "app_focused_window_id": 3126,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "firefox.json5",
+  "bundle_id": "org.mozilla.firefox",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Mozilla Firefox",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 13054,
+  "app_focused_window_id": 13054,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "firefox_extensions_popup.json5",
+  "bundle_id": "org.mozilla.firefox",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXUnknown",
+  "title": "",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 2198,
+  "app_focused_window_id": 1499,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "firefox_mouse_hover_over_extensions_button.json5",
+  "bundle_id": "org.mozilla.firefox",
+  "activation_policy": "regular",
+  "window_level": 101,
+  "subrole": "AXUnknown",
+  "title": "Extensions",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 13196,
+  "app_focused_window_id": 13054,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "firefox_mouse_hover_over_tab.json5",
+  "bundle_id": "org.mozilla.firefox",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXUnknown",
+  "title": "",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 12431,
+  "app_focused_window_id": 13054,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "firefox_non_native_fullscreen.json5",
+  "bundle_id": "org.mozilla.firefox",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXUnknown",
+  "title": "\u041f\u043e\u043f\u0435\u0440\u0435\u0447\u043d\u044b\u0439 - \u041f\u041e\u041f \u041a\u0423\u041b\u042c\u0422\u0423\u0420\u0410 - YouTube",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 14384,
+  "app_focused_window_id": 14384,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "firefox_normal_window_when_non_native_fullscreen_in_background.json5",
+  "bundle_id": "org.mozilla.firefox",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Mozilla Firefox",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": false
+  },
+  "window_id": 4294,
+  "app_focused_window_id": 4294,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "firefox_pinterest_sign_in_with_google.json5",
+  "bundle_id": "org.mozilla.firefox",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Inloggen - Google Accounts",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 14685,
+  "app_focused_window_id": 14685,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "firefox_pip.json5",
+  "bundle_id": "org.mozilla.firefox",
+  "activation_policy": "regular",
+  "window_level": "alwaysOnTopWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Picture-in-Picture",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": false
+  },
+  "window_id": 14336,
+  "app_focused_window_id": 14336,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "ghostty.json5",
+  "bundle_id": "com.mitchellh.ghostty",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "~",
+  "identifier": "TerminalWindowRestoration",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 14591,
+  "app_focused_window_id": 14591,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "ghostty_about.json5",
+  "bundle_id": "com.mitchellh.ghostty",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "",
+  "identifier": "_NS:9",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": false
+  },
+  "minimize_button": {
+   "enabled": false
+  },
+  "window_id": 21795,
+  "app_focused_window_id": 21795,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "ghostty_check_for_updates_1_dialog.json5",
+  "bundle_id": "com.mitchellh.ghostty",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Updating Ghostty",
+  "identifier": "SUStatus",
+  "focused": false,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 21898,
+  "app_focused_window_id": 21898,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "ghostty_check_for_updates_2_alert.json5",
+  "bundle_id": "com.mitchellh.ghostty",
+  "activation_policy": "regular",
+  "window_level": 8,
+  "subrole": "AXDialog",
+  "title": "",
+  "identifier": "_NS:87",
+  "focused": true,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 2866,
+  "app_focused_window_id": 2866,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "ghostty_config_error.json5",
+  "bundle_id": "com.mitchellh.ghostty",
+  "activation_policy": "regular",
+  "window_level": 101,
+  "subrole": "AXStandardWindow",
+  "title": "Configuration Errors",
+  "identifier": "_NS:11",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 21850,
+  "app_focused_window_id": 21850,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "ghostty_quick_terminal.json5",
+  "bundle_id": "com.mitchellh.ghostty",
+  "activation_policy": "regular",
+  "window_level": "alwaysOnTopWindow",
+  "subrole": "AXFloatingWindow",
+  "title": "~",
+  "identifier": "com.mitchellh.ghostty.quickTerminal",
+  "focused": false,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 2861,
+  "app_focused_window_id": 2861,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "ghostty_window_decorations_false.json5",
+  "bundle_id": "com.mitchellh.ghostty",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "~",
+  "identifier": "TerminalWindowRestoration",
+  "focused": false,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 14769,
+  "app_focused_window_id": 14769,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "intellij.json5",
+  "bundle_id": "com.jetbrains.intellij",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "jvm-gradle-sandbox [~/a/jvm-gradle-sandbox] \u2013 /Users/bobko/a/jvm-gradle-sandbox/app/src/main/kotlin/jvm/gradle/sandbox/main.kt",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 13585,
+  "app_focused_window_id": 13585,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "intellij_background_tasks.json5",
+  "bundle_id": "com.jetbrains.intellij",
+  "activation_policy": "regular",
+  "window_level": "alwaysOnTopWindow",
+  "subrole": "AXUnknown",
+  "title": "",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 18677,
+  "app_focused_window_id": 18677,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "intellij_context_menu.json5",
+  "bundle_id": "com.jetbrains.intellij",
+  "activation_policy": "regular",
+  "window_level": 101,
+  "subrole": "AXUnknown",
+  "title": "",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 18680,
+  "app_focused_window_id": 15127,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "intellij_native_open_window.json5",
+  "bundle_id": "com.jetbrains.intellij",
+  "activation_policy": "regular",
+  "window_level": 8,
+  "subrole": "AXDialog",
+  "title": "Open File or Project",
+  "identifier": "open-panel",
+  "focused": false,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 18690,
+  "app_focused_window_id": 18690,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "intellij_quick_doc_popup.json5",
+  "bundle_id": "com.jetbrains.intellij",
+  "activation_policy": "regular",
+  "window_level": 101,
+  "subrole": "AXUnknown",
+  "title": "",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 18692,
+  "app_focused_window_id": 18692,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "intellij_rebase_dialog.json5",
+  "bundle_id": "com.jetbrains.intellij",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Rebase",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": false
+  },
+  "window_id": 18696,
+  "app_focused_window_id": 18696,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "iphonesimulator.json5",
+  "bundle_id": "com.apple.iphonesimulator",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "iPhone 15 Pro \u2013 iOS 17.4",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 18704,
+  "app_focused_window_id": 18704,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "iterm2.json5",
+  "bundle_id": "com.googlecode.iterm2",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "aerospace",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 2888,
+  "app_focused_window_id": 2888,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "iterm2_hotkey_window.json5",
+  "bundle_id": "com.googlecode.iterm2",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "aerospace",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 3017,
+  "app_focused_window_id": 3017,
+  "expected_type": "popup",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "iterm2_no_title_bar.json5",
+  "bundle_id": "com.googlecode.iterm2",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "-zsh",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 3026,
+  "app_focused_window_id": 3026,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "jetbrains_toolbox.json5",
+  "bundle_id": "com.jetbrains.toolbox",
+  "activation_policy": "accessory",
+  "window_level": 101,
+  "subrole": "AXSystemDialog",
+  "title": "Toolbox",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 18676,
+  "app_focused_window_id": 18676,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "karabiner_event_viewer.json5",
+  "bundle_id": "org.pqrs.Karabiner-EventViewer",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Karabiner-EventViewer",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 4769,
+  "app_focused_window_id": 4769,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "karabiner_settings.json5",
+  "bundle_id": "org.pqrs.Karabiner-Elements.Settings",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Karabiner-Elements Settings",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 4758,
+  "app_focused_window_id": 4758,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "kitty_quick_access.json5",
+  "bundle_id": "net.kovidgoyal.kitty-quick-access",
+  "activation_policy": "accessory",
+  "window_level": 100,
+  "subrole": "AXUnknown",
+  "title": "kitty",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 66133,
+  "app_focused_window_id": 66133,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "macos_capslock_popup_safari.json5",
+  "bundle_id": "com.apple.Safari",
+  "activation_policy": "regular",
+  "window_level": "alwaysOnTopWindow",
+  "subrole": "AXDialog",
+  "title": "",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 45,
+  "app_focused_window_id": 46,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "macos_capslock_popup_textedit.json5",
+  "bundle_id": "com.apple.TextEdit",
+  "activation_policy": "regular",
+  "window_level": "alwaysOnTopWindow",
+  "subrole": "AXDialog",
+  "title": "",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 194,
+  "app_focused_window_id": 195,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "macos_join_network.json5",
+  "bundle_id": "com.apple.CaptiveNetworkAssistant",
+  "activation_policy": "accessory",
+  "window_level": 8,
+  "subrole": "AXStandardWindow",
+  "title": "Join Network",
+  "identifier": "_NS:96",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": false
+  },
+  "minimize_button": {
+   "enabled": false
+  },
+  "window_id": 9780,
+  "app_focused_window_id": 9780,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "macos_share_window_purple_pill_sublime.json5",
+  "bundle_id": "com.sublimetext.4",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXDialog",
+  "title": "Window",
+  "identifier": "_NS:8",
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 19064,
+  "app_focused_window_id": 18996,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "marta.json5",
+  "bundle_id": "org.yanex.marta",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Marta",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 14545,
+  "app_focused_window_id": 14545,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "microsoft_edge.json5",
+  "bundle_id": "com.microsoft.edgemac",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Danila Poperechny: \"AGENT 813\" | stand-up, 2025 - YouTube - Video playing in picture-in-picture mode - Microsoft Edge",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 4350,
+  "app_focused_window_id": 4350,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "microsoft_edge_pip.json5",
+  "bundle_id": "com.microsoft.edgemac",
+  "activation_policy": "regular",
+  "window_level": "alwaysOnTopWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Picture in Picture",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": false
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": false
+  },
+  "minimize_button": {
+   "enabled": false
+  },
+  "window_id": 4363,
+  "app_focused_window_id": 4363,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "mpv_fullscreen.json5",
+  "bundle_id": null,
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXUnknown",
+  "title": "lecture-9-done.mp4 - mpv",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 19108,
+  "app_focused_window_id": 19108,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "mpv_windowed.json5",
+  "bundle_id": null,
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "lecture-9-done.mp4 - mpv",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 19132,
+  "app_focused_window_id": 19132,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "nomachine_session_1.json5",
+  "bundle_id": "com.nomachine.nxdock",
+  "activation_policy": "accessory",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 38736,
+  "app_focused_window_id": 38736,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "nomachine_session_2.json5",
+  "bundle_id": "com.nomachine.nxdock",
+  "activation_policy": "accessory",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "NoMachine - ubuntu20, Ubuntu 22.04.5 LTS",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 38734,
+  "app_focused_window_id": 38734,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "nomachine_welcome_window_1.json5",
+  "bundle_id": "com.nomachine.nxdock",
+  "activation_policy": "accessory",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 18944,
+  "app_focused_window_id": 18944,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "nomachine_welcome_window_2.json5",
+  "bundle_id": "com.nomachine.nxdock",
+  "activation_policy": "accessory",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "NoMachine",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 18942,
+  "app_focused_window_id": 18942,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "outlook_reminder.json5",
+  "bundle_id": "com.microsoft.Outlook",
+  "activation_policy": "regular",
+  "window_level": "alwaysOnTopWindow",
+  "subrole": "AXStandardWindow",
+  "title": "1 Reminder",
+  "identifier": "_NS:24",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": false
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 186,
+  "app_focused_window_id": 186,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "qutebrowser.json5",
+  "bundle_id": "org.qutebrowser.qutebrowser",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Change Log - qutebrowser",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 4815,
+  "app_focused_window_id": 4815,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "qutebrowser_context_menu.json5",
+  "bundle_id": "org.qutebrowser.qutebrowser",
+  "activation_policy": "regular",
+  "window_level": 101,
+  "subrole": "AXDialog",
+  "title": "",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 4820,
+  "app_focused_window_id": 4815,
+  "expected_type": "popup",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "qutebrowser_hide_decoration.json5",
+  "bundle_id": "org.qutebrowser.qutebrowser",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXDialog",
+  "title": "Change Log - qutebrowser",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 4799,
+  "app_focused_window_id": 4799,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "raycast.json5",
+  "bundle_id": "com.raycast.macos",
+  "activation_policy": "accessory",
+  "window_level": 8,
+  "subrole": "AXSystemDialog",
+  "title": "",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 26499,
+  "app_focused_window_id": 26499,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "raycast_settings.json5",
+  "bundle_id": "com.raycast.macos",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Settings",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": false
+  },
+  "minimize_button": {
+   "enabled": false
+  },
+  "window_id": 28386,
+  "app_focused_window_id": 28386,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "safari.json5",
+  "bundle_id": "com.apple.Safari",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Start Page",
+  "identifier": "SafariWindow?IsSecure=false&UUID=DC64557C-318F-4644-8AE3-8925469E902C",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 14665,
+  "app_focused_window_id": 14665,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "safari_pinterest_sign_in_with_google.json5",
+  "bundle_id": "com.apple.Safari",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Sign in - Google Accounts",
+  "identifier": "SafariWindow?IsSecure=true&UUID=8AADAFED-9F15-4941-978C-21CB142BC0C9",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": false
+  },
+  "zoom_button": {
+   "enabled": false
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 18801,
+  "app_focused_window_id": 18801,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "slack.json5",
+  "bundle_id": "com.tinyspeck.slackmacgap",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "general (Channel) - redacted - Slack",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 5018,
+  "app_focused_window_id": 5018,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "slack_chat_in_a_separate_window.json5",
+  "bundle_id": "com.tinyspeck.slackmacgap",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "redacted (Thread) - redacted - Slack",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 5021,
+  "app_focused_window_id": 5021,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "slack_huddle_share_screen_draw_on_screen_fake_window.json5",
+  "bundle_id": "com.tinyspeck.slackmacgap",
+  "activation_policy": "regular",
+  "window_level": 1000,
+  "subrole": "AXStandardWindow",
+  "title": "Slack",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": false
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 22405,
+  "app_focused_window_id": 22408,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "slack_huddle_share_screen_floating_popup.json5",
+  "bundle_id": "com.tinyspeck.slackmacgap",
+  "activation_policy": "regular",
+  "window_level": 1001,
+  "subrole": "AXStandardWindow",
+  "title": "Slack",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": false
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 22408,
+  "app_focused_window_id": 22408,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "slack_huddle_share_screen_target_picker.json5",
+  "bundle_id": "com.tinyspeck.slackmacgap",
+  "activation_policy": "regular",
+  "window_level": 1000,
+  "subrole": "AXSystemDialog",
+  "title": "",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 6155,
+  "app_focused_window_id": null,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "spotify.json5",
+  "bundle_id": "com.spotify.client",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "YONAKA - PREDATOR",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 14228,
+  "app_focused_window_id": 14228,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "spotify_miniplayer.json5",
+  "bundle_id": "com.spotify.client",
+  "activation_policy": "regular",
+  "window_level": "alwaysOnTopWindow",
+  "subrole": "AXStandardWindow",
+  "title": "On Repeat | Spotify Playlist",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": false
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": false
+  },
+  "minimize_button": {
+   "enabled": false
+  },
+  "window_id": 36854,
+  "app_focused_window_id": 36854,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "steam_1.json5",
+  "bundle_id": "com.valvesoftware.steam.helper",
+  "activation_policy": "accessory",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Steam",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 18969,
+  "app_focused_window_id": 18969,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "steam_2.json5",
+  "bundle_id": "com.valvesoftware.steam",
+  "activation_policy": "regular",
+  "window_level": 1,
+  "subrole": "AXUnknown",
+  "title": "",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 18958,
+  "app_focused_window_id": 18958,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "sublime_text_4.json5",
+  "bundle_id": "com.sublimetext.4",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "untitled",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 11259,
+  "app_focused_window_id": 11259,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "system_settings.json5",
+  "bundle_id": "com.apple.systempreferences",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "",
+  "identifier": "main",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 4774,
+  "app_focused_window_id": 4774,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "telegram.json5",
+  "bundle_id": "com.tdesktop.Telegram",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "\u200e\u2068Saved Messages\u2069 \u2013 (47104)",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 13215,
+  "app_focused_window_id": 13215,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "telegram_image_viewer.json5",
+  "bundle_id": "com.tdesktop.Telegram",
+  "activation_policy": "regular",
+  "window_level": 101,
+  "subrole": "AXDialog",
+  "title": "Media viewer",
+  "identifier": null,
+  "focused": true,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 4259,
+  "app_focused_window_id": 4259,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "terminal_app.json5",
+  "bundle_id": "com.apple.Terminal",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "bobko \u2014 -zsh \u2014 251\u00d777",
+  "identifier": "_NS:136",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 14623,
+  "app_focused_window_id": 14623,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "transmission.json5",
+  "bundle_id": "org.m0k.transmission",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Transmission",
+  "identifier": "_NS:14",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 11545,
+  "app_focused_window_id": 11545,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "transmission_torrent_inspector.json5",
+  "bundle_id": "org.m0k.transmission",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXFloatingWindow",
+  "title": "Files - Torrent Inspector",
+  "identifier": "_NS:135",
+  "focused": true,
+  "main": false,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": false
+  },
+  "window_id": 3008,
+  "app_focused_window_id": 3008,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "vlc_empty.json5",
+  "bundle_id": "org.videolan.vlc",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "VLC media player",
+  "identifier": "_NS:122",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 18872,
+  "app_focused_window_id": 18872,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "vlc_fullscreen.json5",
+  "bundle_id": "org.videolan.vlc",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXUnknown",
+  "title": "",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 4856,
+  "app_focused_window_id": 4856,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "vlc_video_playing.json5",
+  "bundle_id": "org.videolan.vlc",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "REDACTED",
+  "identifier": "_NS:122",
+  "focused": true,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 2942,
+  "app_focused_window_id": 2942,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "vs_code.json5",
+  "bundle_id": "com.microsoft.VSCode",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "CONTRIBUTING.md",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 18825,
+  "app_focused_window_id": 18825,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "vs_code_nativeFullScreen_false.json5",
+  "bundle_id": "com.microsoft.VSCode",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Release Notes: 1.127.0",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 18837,
+  "app_focused_window_id": 18837,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "vs_codium.json5",
+  "bundle_id": "com.vscodium",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Welcome",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 18862,
+  "app_focused_window_id": 18862,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "vs_codium_nativeFullScreen_false.json5",
+  "bundle_id": "com.vscodium",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Release Notes: 1.121.03429",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 18857,
+  "app_focused_window_id": 18857,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "wisprFlow1.json5",
+  "bundle_id": "com.electron.wispr-flow",
+  "activation_policy": "accessory",
+  "window_level": 1000,
+  "subrole": "AXDialog",
+  "title": "Status",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 4379,
+  "app_focused_window_id": null,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "wisprFlow2.json5",
+  "bundle_id": "com.electron.wispr-flow",
+  "activation_policy": "regular",
+  "window_level": 1000,
+  "subrole": "AXDialog",
+  "title": "Status",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 4379,
+  "app_focused_window_id": 4381,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "xcode.json5",
+  "bundle_id": "com.apple.dt.Xcode",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "AeroSpace \u2014 MacWindow.swift",
+  "identifier": "Xcode.WorkspaceWindow",
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 4784,
+  "app_focused_window_id": 4784,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "xcode_build_succeeded_popup.json5",
+  "bundle_id": "com.apple.dt.Xcode",
+  "activation_policy": "regular",
+  "window_level": 101,
+  "subrole": "AXSystemDialog",
+  "title": "Build Succeeded",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 18910,
+  "app_focused_window_id": 18908,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "xcode_installing_system_components.json5",
+  "bundle_id": "com.apple.dt.Xcode",
+  "activation_policy": "regular",
+  "window_level": null,
+  "subrole": "AXDialog",
+  "title": "Xcode",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 372,
+  "app_focused_window_id": 372,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "xcode_open_quickly.json5",
+  "bundle_id": "com.apple.dt.Xcode",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXDialog",
+  "title": "",
+  "identifier": "open_quickly",
+  "focused": false,
+  "main": false,
+  "close_button": {
+   "enabled": false
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": false
+  },
+  "window_id": 28188,
+  "app_focused_window_id": 28188,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "xcode_quick_actions.json5",
+  "bundle_id": "com.apple.dt.Xcode",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXDialog",
+  "title": "",
+  "identifier": "open_quickly",
+  "focused": false,
+  "main": false,
+  "close_button": {
+   "enabled": false
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": false
+  },
+  "window_id": 28220,
+  "app_focused_window_id": 28220,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "xcode_settings.json5",
+  "bundle_id": "com.apple.dt.Xcode",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXDialog",
+  "title": "General",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": null,
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 28237,
+  "app_focused_window_id": 28237,
+  "expected_type": "dialog",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "xcode_welcome_window.json5",
+  "bundle_id": "com.apple.dt.Xcode",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXUnknown",
+  "title": "Welcome to Xcode",
+  "identifier": "Welcome",
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 794,
+  "app_focused_window_id": 794,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "zebar.json5",
+  "bundle_id": "com.glzr.zebar",
+  "activation_policy": "accessory",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Zebar - glzr-io.starter / vanilla",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 10742,
+  "app_focused_window_id": 10742,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "zed.json5",
+  "bundle_id": "dev.zed.Zed",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "AeroSpace \u2014 accessibility.swift",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 11823,
+  "app_focused_window_id": 11823,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "zen_browser.json5",
+  "bundle_id": "app.zen-browser.zen",
+  "activation_policy": "regular",
+  "window_level": "normalWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Zen Browser",
+  "identifier": null,
+  "focused": true,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": true
+  },
+  "window_id": 2621,
+  "app_focused_window_id": 2621,
+  "expected_type": "window",
+  "expected_is_dialog": false
+ },
+ {
+  "file": "zen_browser_pip.json5",
+  "bundle_id": "app.zen-browser.zen",
+  "activation_policy": "regular",
+  "window_level": "alwaysOnTopWindow",
+  "subrole": "AXStandardWindow",
+  "title": "Picture-in-Picture",
+  "identifier": null,
+  "focused": false,
+  "main": true,
+  "close_button": {
+   "enabled": true
+  },
+  "fullscreen_button": {
+   "enabled": true
+  },
+  "zoom_button": {
+   "enabled": true
+  },
+  "minimize_button": {
+   "enabled": false
+  },
+  "window_id": 2651,
+  "app_focused_window_id": 2651,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "scenario_firefox_google_meet_share_window/01_firefox.json5",
+  "bundle_id": "org.mozilla.firefox",
+  "activation_policy": "regular",
+  "window_level": null,
+  "subrole": null,
+  "title": null,
+  "identifier": null,
+  "focused": null,
+  "main": null,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 11,
+  "app_focused_window_id": 307,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "scenario_firefox_google_meet_share_window/02_firefox.json5",
+  "bundle_id": "org.mozilla.firefox",
+  "activation_policy": "regular",
+  "window_level": null,
+  "subrole": "AXUnknown",
+  "title": "",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 12,
+  "app_focused_window_id": 307,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "scenario_firefox_google_meet_share_window/03_firefox.json5",
+  "bundle_id": "org.mozilla.firefox",
+  "activation_policy": "regular",
+  "window_level": null,
+  "subrole": null,
+  "title": null,
+  "identifier": null,
+  "focused": null,
+  "main": null,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 13,
+  "app_focused_window_id": 307,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "scenario_firefox_google_meet_share_window/04_firefox.json5",
+  "bundle_id": "org.mozilla.firefox",
+  "activation_policy": "regular",
+  "window_level": null,
+  "subrole": "AXDialog",
+  "title": "Firefox \u2014 Sharing Indicator",
+  "identifier": null,
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 14,
+  "app_focused_window_id": 307,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "scenario_firefox_google_meet_share_window/05_apple_controlcenter.json5",
+  "bundle_id": "com.apple.controlcenter",
+  "activation_policy": "accessory",
+  "window_level": null,
+  "subrole": null,
+  "title": null,
+  "identifier": null,
+  "focused": null,
+  "main": null,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 15,
+  "app_focused_window_id": 385,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "scenario_firefox_google_meet_share_window/06_firefox.json5",
+  "bundle_id": "org.mozilla.firefox",
+  "activation_policy": "regular",
+  "window_level": null,
+  "subrole": null,
+  "title": null,
+  "identifier": null,
+  "focused": null,
+  "main": null,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 17,
+  "app_focused_window_id": 307,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ },
+ {
+  "file": "scenario_firefox_google_meet_share_window/07_firefox.json5",
+  "bundle_id": "org.mozilla.firefox",
+  "activation_policy": "regular",
+  "window_level": null,
+  "subrole": "AXDialog",
+  "title": "Window",
+  "identifier": "_NS:8",
+  "focused": false,
+  "main": false,
+  "close_button": null,
+  "fullscreen_button": null,
+  "zoom_button": null,
+  "minimize_button": null,
+  "window_id": 18,
+  "app_focused_window_id": 307,
+  "expected_type": "popup",
+  "expected_is_dialog": true
+ }
+]

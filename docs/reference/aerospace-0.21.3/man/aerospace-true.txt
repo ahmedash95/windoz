@@ -1,0 +1,47 @@
+AEROSPACE-TRUE(1)			  AeroSpace Manual			   AEROSPACE-TRUE(1)
+
+NAME
+       aerospace-true - Return true value
+
+SYNOPSIS
+       aerospace true [-h|--help]
+
+DESCRIPTION
+       Return true value
+
+       The true utility returns with an exit code of zero.
+
+       The utility might return with a non-zero exit in case of errors (e.g. unexpected CLI
+       arguments)
+
+OPTIONS
+       -h, --help
+	   Print help
+
+EXIT CODES
+       0
+	   No errors have occurred.
+
+       >0
+	   An error occurred. For instance, unexpected CLI arguments.
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 			   AEROSPACE-TRUE(1)

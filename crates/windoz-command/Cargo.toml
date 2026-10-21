@@ -1,0 +1,14 @@
+[package]
+name = "windoz-command"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+windoz-types.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+toml.workspace = true

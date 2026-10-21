@@ -1,0 +1,49 @@
+AEROSPACE-EXEC-AND-FORGET(1)		  AeroSpace Manual		AEROSPACE-EXEC-AND-FORGET(1)
+
+NAME
+       aerospace-exec-and-forget - Run /bin/bash -c '<bash-script>'
+
+SYNOPSIS
+       aerospace exec-and-forget <bash-script>
+
+DESCRIPTION
+       Run /bin/bash -c '<bash-script>', and don’t wait for the command termination.  Stdout, stderr
+       and exit code are ignored.
+
+       For example, you can use this command to launch applications:
+
+	   alt-enter = 'exec-and-forget open -n /System/Applications/Utilities/Terminal.app'
+
+       <bash-script> is passed as-is to bash without any transformations or escaping for
+       convenience.  <bash-script> is treated as suffix of the TOML string, it’s not even an
+       argument in classic CLI sense
+
+       In the above example, exec-and-forget is percieved as String suffix and simply stripped.  The
+       remaining ` open -n /System/Applications/Utilities/Terminal.app` is passed as-is to /bin/bash
+       -c '<bash-script>'
+
+       •   The command is available in config
+
+       •   The command is available neither in CLI, nor in AeroSpace shell (see:
+	   <https://nikitabobko.github.io/AeroSpace/guide#shell>)
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 		AEROSPACE-EXEC-AND-FORGET(1)

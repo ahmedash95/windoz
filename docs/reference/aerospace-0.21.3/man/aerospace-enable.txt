@@ -1,0 +1,45 @@
+AEROSPACE-ENABLE(1)			  AeroSpace Manual			 AEROSPACE-ENABLE(1)
+
+NAME
+       aerospace-enable - Temporarily disable window management
+
+SYNOPSIS
+       aerospace enable [-h|--help] toggle
+       aerospace enable [-h|--help] on [--fail-if-noop]
+       aerospace enable [-h|--help] off [--fail-if-noop]
+
+DESCRIPTION
+       Temporarily disable window management
+
+       When you disable AeroSpace, windows from currently invisible workspaces will be placed to the
+       visible area of the screen
+
+       Key events are not intercepted when AeroSpace is disabled
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --fail-if-noop
+	   Exit with non-zero exit code if already in the requested mode
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 			 AEROSPACE-ENABLE(1)

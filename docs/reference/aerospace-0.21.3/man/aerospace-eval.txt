@@ -1,0 +1,48 @@
+AEROSPACE-EVAL(1)			  AeroSpace Manual			   AEROSPACE-EVAL(1)
+
+NAME
+       aerospace-eval - Send multiple commands to AeroSpace at once
+
+SYNOPSIS
+       aerospace eval [-h|--help] [--stdin] [--] <aerospace-shell-expr>
+
+DESCRIPTION
+       Send multiple commands to AeroSpace at once
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --stdin
+	   Capture CLIs stdin and forward it to <aerospace-shell-expr>.  If not supplied, stdin is
+	   ignored.
+
+ARGUMENTS
+       <aerospace-shell-expr>
+	   This argument is AeroSpace’s shell expression.  See
+	   <https://nikitabobko.github.io/AeroSpace/guide#shell> for more info.
+
+EXAMPLES
+       •   Cycle between workspaces a, b, and c:
+	   aerospace eval 'echo a b c | workspace --wrap-around --stdin next'
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 			   AEROSPACE-EVAL(1)

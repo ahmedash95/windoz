@@ -1,0 +1,20 @@
+[package]
+name = "windoz-macos"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+windoz-types.workspace = true
+crossbeam-channel.workspace = true
+tracing.workspace = true
+objc2.workspace = true
+objc2-foundation.workspace = true
+objc2-app-kit.workspace = true
+objc2-core-foundation.workspace = true
+objc2-core-graphics.workspace = true
+objc2-application-services.workspace = true
+block2.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tracing-subscriber.workspace = true

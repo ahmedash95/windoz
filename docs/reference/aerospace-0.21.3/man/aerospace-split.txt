@@ -1,0 +1,60 @@
+AEROSPACE-SPLIT(1)			  AeroSpace Manual			  AEROSPACE-SPLIT(1)
+
+NAME
+       aerospace-split - Split focused window
+
+SYNOPSIS
+       aerospace split [-h|--help] [--window-id <window-id>] (horizontal|vertical|opposite)
+
+DESCRIPTION
+       split command exists solely for compatibility with i3.  Unless you’re hardcore i3 user who
+       knows what they are doing, it’s recommended to use join-with
+
+       If the parent of focused window contains more than one child, then the command
+
+	1. Creates a new tiling container
+
+	2. Replaces the focused window with the container
+
+	3. Puts the focused window into the container as its only child
+
+       The argument configures orientation of the newly created container.  opposite means opposite
+       orientation compared to the parent container.
+
+       If the parent of the focused window contains only a single child (the window itself), then
+       split command changes the orientation of the parent container
+
+	   Important
+
+	   split command has no effect if enable-normalization-flatten-containers is turned on.
+	   Consider using join-with if you want to keep enable-normalization-flatten-containers
+	   enabled
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --window-id <window-id>
+	   Act on the specified window instead of the focused window.  The flag takes precedence
+	   over AEROSPACE_WINDOW_ID and AEROSPACE_WORKSPACE environment variables.
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 			  AEROSPACE-SPLIT(1)

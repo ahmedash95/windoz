@@ -1,0 +1,60 @@
+AEROSPACE-ECHO(1)			  AeroSpace Manual			   AEROSPACE-ECHO(1)
+
+NAME
+       aerospace-echo - Print arguments and interpolation variables to stdout
+
+SYNOPSIS
+       aerospace echo [-h|--help] [--stderr] [--window-id <window-id>] — <string>...
+
+DESCRIPTION
+       Print <string>... arguments and interpolation variables to stdout.
+
+       You can use this command in combination with other commands to do various things:
+
+       •   You can test shell operators
+
+       •   You can pipe an explicit input to some other command (e.g. workspace) inside an eval
+
+       •   You can print interpolation variables for the focused window (see list-windows for the
+	   list of interpolation variables)
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --stderr
+	   Print to stderr instead of stdout
+
+       --window-id <window-id>
+	   Act on the specified window instead of the focused window.  The flag takes precedence
+	   over AEROSPACE_WINDOW_ID and AEROSPACE_WORKSPACE environment variables.
+
+ARGUMENTS
+       <string>
+	   The argument to print.  Each <string> argument can contain interpolation variables
+	   similar to those in list-windows command.  You can specify multiple <string> arguments -
+	   each of them is printed on a separate line.
+
+EXAMPLES
+       •   Print the focused window title: aerospace echo -- %{window-title}
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 			   AEROSPACE-ECHO(1)

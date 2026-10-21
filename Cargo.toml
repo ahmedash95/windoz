@@ -1,0 +1,37 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "xtask"]
+default-members = ["crates/windoz-types", "crates/windoz-tree", "crates/windoz-core", "crates/windoz-command", "crates/windoz-config", "crates/windoz-ipc"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+windoz-types = { path = "crates/windoz-types" }
+windoz-tree = { path = "crates/windoz-tree" }
+windoz-core = { path = "crates/windoz-core" }
+windoz-command = { path = "crates/windoz-command" }
+windoz-config = { path = "crates/windoz-config" }
+windoz-ipc = { path = "crates/windoz-ipc" }
+windoz-macos = { path = "crates/windoz-macos" }
+gpui = { version = "=0.2.2", default-features = false, features = ["font-kit", "runtime_shaders"] }
+objc2 = "0.6"
+objc2-foundation = "0.3.2"
+objc2-app-kit = "0.3.2"
+objc2-core-foundation = "0.3.2"
+objc2-core-graphics = "0.3.2"
+objc2-application-services = "0.3.2"
+block2 = "0.6"
+crossbeam-channel = "0.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.9"
+regex = "1"
+notify = "8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+thiserror = "2"
+insta = "1"
+proptest = "1"

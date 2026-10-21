@@ -1,0 +1,50 @@
+AEROSPACE-VOLUME(1)			  AeroSpace Manual			 AEROSPACE-VOLUME(1)
+
+NAME
+       aerospace-volume - Manipulate volume
+
+SYNOPSIS
+       aerospace volume [-h|--help] (up|down) [--no-gui]
+       aerospace volume [-h|--help] (mute-toggle|mute-off|mute-on) [--no-gui]
+       aerospace volume [-h|--help] set <number> [--no-gui]
+
+DESCRIPTION
+       Manipulate volume
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --no-gui
+	   Don’t show volume GUI indicator
+
+ARGUMENTS
+       (up|down)
+	   Increase or decrease the volume
+
+       (mute-toggle|mute-on|mute-off)
+	   Toggle/On/Off mute
+
+       set <number>
+	   Set volume to the exact value on scale from 0 to 100
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 			 AEROSPACE-VOLUME(1)

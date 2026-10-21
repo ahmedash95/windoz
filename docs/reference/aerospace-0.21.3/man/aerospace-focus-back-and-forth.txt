@@ -1,0 +1,47 @@
+AEROSPACE-FOCUS-BACK-AND-FORTH(1)	  AeroSpace Manual	   AEROSPACE-FOCUS-BACK-AND-FORTH(1)
+
+NAME
+       aerospace-focus-back-and-forth - Switch between the current and previously focused elements
+       back and forth
+
+SYNOPSIS
+       aerospace focus-back-and-forth [-h|--help]
+
+DESCRIPTION
+       Switch between the current and previously focused elements back and forth.  The element is
+       either a window or an empty workspace.
+
+       AeroSpace stores only one previously focused window in history, which means that if you close
+       the previous window, focus-back-and-forth has no window to switch focus to.  In that case,
+       the command will exit with non-zero exit code.
+
+       That’s why it may be preferred to combine focus-back-and-forth with workspace-back-and-forth:
+
+	   aerospace focus-back-and-forth || aerospace workspace-back-and-forth
+
+       Also see: workspace-back-and-forth
+
+OPTIONS
+       -h, --help
+	   Print help
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 	   AEROSPACE-FOCUS-BACK-AND-FORTH(1)

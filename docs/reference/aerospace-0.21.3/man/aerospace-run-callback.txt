@@ -1,0 +1,70 @@
+AEROSPACE-RUN-CALLBACK(1)		  AeroSpace Manual		   AEROSPACE-RUN-CALLBACK(1)
+
+NAME
+       aerospace-run-callback - Run AeroSpace config callbacks on demand
+
+SYNOPSIS
+       aerospace run-callback [-h|--help] [--for-every-window|--window-id <window-id>] on-window-detected
+       aerospace run-callback [-h|--help] (on-focus-changed|on-focused-monitor-changed)
+
+DESCRIPTION
+       Run AeroSpace config callbacks on demand
+
+       The command lets you manually re-run callbacks that AeroSpace normally invokes in response to
+       events:
+
+       •   on-window-detected - callbacks defined by on-window-detected config option.	By default
+	   the callbacks are run for the focused window only.  Pass --for-every-window to apply the
+	   callbacks to every currently known window (useful right after reload-config to
+	   retroactively apply new rules to already open windows), or pass --window-id to target a
+	   specific window.
+
+       •   on-focus-changed - runs commands listed under the on-focus-changed config key.
+
+       •   on-focused-monitor-changed - runs commands listed under the on-focused-monitor-changed
+	   config key.
+
+       The command forwards stdout and stderr of all commands run in the callback.  That opens up
+       one more usecase - you can use this command to see the output of your callbacks.
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --for-every-window
+	   Run on-window-detected callbacks for every window.  Only valid with on-window-detected.
+	   Mutually exclusive with --window-id.
+
+       --window-id <window-id>
+	   Act on the specified window instead of the focused window.  The flag takes precedence
+	   over AEROSPACE_WINDOW_ID and AEROSPACE_WORKSPACE environment variables.
+
+	   Only valid with on-window-detected.	Mutually exclusive with --for-every-window.
+
+ARGUMENTS
+       <callback>
+	   One of: on-window-detected, on-focus-changed, on-focused-monitor-changed
+
+EXIT CODES
+       The command forwards the exit code of the callback.
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 		   AEROSPACE-RUN-CALLBACK(1)

@@ -1,0 +1,59 @@
+AEROSPACE-RELOAD-CONFIG(1)		  AeroSpace Manual		  AEROSPACE-RELOAD-CONFIG(1)
+
+NAME
+       aerospace-reload-config - Reload currently active config
+
+SYNOPSIS
+       aerospace reload-config [-h|--help] [--no-gui] [--dry-run] [--warnings-as-errors]
+
+DESCRIPTION
+       Reload currently active config
+
+       If the config contains errors they will be printed to stdout, and GUI will open to show the
+       errors.
+
+       By default, warnings are written to stderr and do not open the diagnostics window.  With
+       --warnings-as-errors, warnings are treated like errors: written to stdout, shown in the
+       diagnostics window, and the exit code is non-zero.
+
+OPTIONS
+       -h, --help
+	   Print help.
+
+       --no-gui
+	   Don’t open GUI to show error. Only use stdout to report errors.
+
+       --dry-run
+	   Validate the config and show errors (if any) but don’t reload the config.
+
+       --warnings-as-errors
+	   Treat warnings as errors: print them to stdout, open the GUI diagnostics window, and
+	   return a non-zero exit code.
+
+EXIT CODES
+       0
+	   Success. The config contains no errors.
+
+       non-zero exit code
+	   Failure. The config contains errors.
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 		  AEROSPACE-RELOAD-CONFIG(1)

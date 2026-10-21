@@ -1,0 +1,46 @@
+AEROSPACE-SUMMON-WORKSPACE(1)		  AeroSpace Manual	       AEROSPACE-SUMMON-WORKSPACE(1)
+
+NAME
+       aerospace-summon-workspace - Move the requested workspace to the focused monitor.
+
+SYNOPSIS
+       aerospace summon-workspace [-h|--help] [--fail-if-noop] [--] <workspace>
+
+DESCRIPTION
+       Move the requested workspace to the focused monitor.  The moved workspace becomes focused.
+       The behavior is identical to Xmonad.
+
+       The command makes sense only in multi-monitor setup.  In single monitor setup the command is
+       identical to workspace command.
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --fail-if-noop
+	   Exit with non-zero exit code if the workspace is already visible on the focused monitor.
+
+ARGUMENTS
+       <workspace>
+	   The workspace to operate on.
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 	       AEROSPACE-SUMMON-WORKSPACE(1)

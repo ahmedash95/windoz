@@ -1,0 +1,59 @@
+AEROSPACE-RESIZE(1)			  AeroSpace Manual			 AEROSPACE-RESIZE(1)
+
+NAME
+       aerospace-resize - Resize the focused window
+
+SYNOPSIS
+       aerospace resize [-h|--help] [--window-id <window-id>] (smart|smart-opposite|width|height) [+|-]<number>
+
+DESCRIPTION
+       Resize the focused window
+
+       The dimension to resize is chosen by the first argument
+
+       •   width changes width
+
+       •   height changes height
+
+       •   smart changes width if the parent has horizontal orientation, and it changes height if
+	   the parent has vertical orientation
+
+       •   smart-opposite resizes the opposite axis of smart
+
+       Second argument controls how much the size changes
+
+       •   If the <number> is prefixed with + then the dimension is increased
+
+       •   If the <number> is prefixed with - then the dimension is decreased
+
+       •   If the <number> is prefixed with neither + nor - then the command changes the absolute
+	   value of the dimension
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --window-id <window-id>
+	   Act on the specified window instead of the focused window.  The flag takes precedence
+	   over AEROSPACE_WINDOW_ID and AEROSPACE_WORKSPACE environment variables.
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 			 AEROSPACE-RESIZE(1)

@@ -1,0 +1,72 @@
+AEROSPACE-WORKSPACE(1)			  AeroSpace Manual		      AEROSPACE-WORKSPACE(1)
+
+NAME
+       aerospace-workspace - Focus the specified workspace
+
+SYNOPSIS
+       aerospace workspace [-h|--help] [--auto-back-and-forth] [--fail-if-noop] [--] <workspace-name>
+       aerospace workspace [-h|--help] [--wrap-around] [--stdin|--no-stdin] (next|prev)
+
+DESCRIPTION
+       1. <workspace-name> syntax
+
+       Focus the specified workspace
+
+       2. (next|prev) syntax
+
+       Focuses next or previous workspace in the list.
+
+       •   If --stdin is specified, then the list is taken from stdin
+
+       •   Otherwise, the list is defined as all workspaces (even empty ones) on focused monitor in
+	   alphabetical order
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --wrap-around
+	   Make it possible to jump between first and last workspaces using (next|prev)
+
+       --auto-back-and-forth
+	   Automatic back-and-forth when switching to already focused workspace.  Incompatible with
+	   --fail-if-noop
+
+       --fail-if-noop
+	   Exit with non-zero exit code if switch to the already focused workspace.  Incompatible
+	   with --auto-back-and-forth
+
+       --stdin
+	   Read the list of workspaces from stdin.  Incompatible with --no-stdin
+
+       --no-stdin
+	   Ignore the list of workspaces from stdin, even if provided.	Incompatible with --stdin
+
+ARGUMENTS
+       <workspace-name>
+	   Workspace name to focus.
+
+EXAMPLES
+       •   Go to the next non empty workspace on the focused monitor:
+	   aerospace list-workspaces --monitor focused --empty no | aerospace workspace --stdin next
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 		      AEROSPACE-WORKSPACE(1)

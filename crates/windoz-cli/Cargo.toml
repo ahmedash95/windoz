@@ -1,0 +1,12 @@
+[package]
+name = "windoz-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "windoz"
+path = "src/main.rs"
+
+[dependencies]
+windoz-ipc.workspace = true
+libc = "0.2"

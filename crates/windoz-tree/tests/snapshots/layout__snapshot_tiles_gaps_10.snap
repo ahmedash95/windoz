@@ -1,0 +1,16 @@
+---
+source: crates/windoz-tree/tests/layout.rs
+expression: "layout_report(&t, SCREEN, &gaps(10.0, 10.0), 0.0)"
+---
+rect: 0 0 1200 800
+gaps: inner 10/10 outer 10 10 10 10
+accordion-padding: 0
+
+h_tiles
+├── window 1
+├── window 2
+└── window 3
+
+window 1: x=10 y=10 w=388 h=780
+window 2: x=408 y=10 w=384 h=780
+window 3: x=802 y=10 w=388 h=780

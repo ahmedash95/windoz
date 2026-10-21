@@ -1,0 +1,46 @@
+AEROSPACE-LIST-MODES(1) 		  AeroSpace Manual		     AEROSPACE-LIST-MODES(1)
+
+NAME
+       aerospace-list-modes - Print a list of modes currently specified in the configuration
+
+SYNOPSIS
+       aerospace list-modes [-h|--help] [--current] [--count] [--json]
+
+DESCRIPTION
+       Print a list of modes currently specified in the configuration
+
+       See the guide for documentation about binding modes
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --current
+	   Only print the currently active mode.  Incompatible with --count
+
+       --count
+	   Output only the number of modes.  Incompatible with --current, --json
+
+       --json
+	   Output in JSON format.  Incompatible with --count
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 		     AEROSPACE-LIST-MODES(1)

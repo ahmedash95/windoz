@@ -1,0 +1,42 @@
+AEROSPACE-FLATTEN-WORKSPACE-TREE(1)	  AeroSpace Manual	 AEROSPACE-FLATTEN-WORKSPACE-TREE(1)
+
+NAME
+       aerospace-flatten-workspace-tree - Flatten the tree of the focused workspace
+
+SYNOPSIS
+       aerospace flatten-workspace-tree [-h|--help] [--workspace <workspace>]
+
+DESCRIPTION
+       Flatten the tree of the focused workspace
+
+       The command is useful when you messed up with your layout, and it’s easier to "reset" it and
+       start again.
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --workspace <workspace>
+	   Act on the specified workspace instead of the focused workspace.  The flag takes
+	   precedence over AEROSPACE_WINDOW_ID and AEROSPACE_WORKSPACE environment variables.
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 	 AEROSPACE-FLATTEN-WORKSPACE-TREE(1)

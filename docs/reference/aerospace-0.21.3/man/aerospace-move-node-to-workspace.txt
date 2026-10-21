@@ -1,0 +1,69 @@
+AEROSPACE-MOVE-NODE-TO-WORKSPACE(1)	  AeroSpace Manual	 AEROSPACE-MOVE-NODE-TO-WORKSPACE(1)
+
+NAME
+       aerospace-move-node-to-workspace - Move the focused window to the specified workspace
+
+SYNOPSIS
+       aerospace move-node-to-workspace [-h|--help] [--focus-follows-window] [--wrap-around]
+					[--stdin|--no-stdin]
+					(next|prev)
+       aerospace move-node-to-workspace [-h|--help] [--focus-follows-window] [--fail-if-noop]
+					[--window-id <window-id>] [--] <workspace-name>
+
+DESCRIPTION
+       Move the focused window to the specified workspace
+
+       (next|prev) is identical to workspace (next|prev)
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --wrap-around
+	   Make it possible to jump between first and last workspaces using (next|prev)
+
+       --fail-if-noop
+	   Exit with non-zero code if move window to workspace it already belongs to
+
+       --focus-follows-window
+	   Make sure that the window in question receives focus after moving.  This flag is a
+	   shortcut for manually running aerospace-workspace/aerospace-focus after
+	   move-node-to-workspace successful execution.
+
+       --window-id <window-id>
+	   Act on the specified window instead of the focused window.  The flag takes precedence
+	   over AEROSPACE_WINDOW_ID and AEROSPACE_WORKSPACE environment variables.
+
+       --stdin
+	   Read the list of workspaces from stdin.  Incompatible with --no-stdin
+
+       --no-stdin
+	   Ignore the list of workspaces from stdin, even if provided.	Incompatible with --stdin
+
+ARGUMENTS
+       (next|prev)
+	   Move window to next or prev workspace
+
+       <workspace-name>
+	   Specifies workspace name where to move window to
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 	 AEROSPACE-MOVE-NODE-TO-WORKSPACE(1)

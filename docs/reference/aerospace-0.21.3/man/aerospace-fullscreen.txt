@@ -1,0 +1,55 @@
+AEROSPACE-FULLSCREEN(1) 		  AeroSpace Manual		     AEROSPACE-FULLSCREEN(1)
+
+NAME
+       aerospace-fullscreen - Toggle the fullscreen mode for the focused window
+
+SYNOPSIS
+       aerospace fullscreen [-h|--help]     [--window-id <window-id>] [--no-outer-gaps]
+       aerospace fullscreen [-h|--help] on  [--window-id <window-id>] [--no-outer-gaps] [--fail-if-noop]
+       aerospace fullscreen [-h|--help] off [--window-id <window-id>] [--fail-if-noop]
+
+DESCRIPTION
+       Toggle the fullscreen mode for the focused window
+
+       Switching to a different tiling window within the same workspace while the current focused
+       window is in fullscreen mode results in the fullscreen window exiting fullscreen mode.
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --no-outer-gaps
+	   Remove the outer gaps when in fullscreen mode
+
+       --fail-if-noop
+	   Exit with non-zero exit code if already fullscreen or already not fullscreen
+
+       --window-id <window-id>
+	   Act on the specified window instead of the focused window.  The flag takes precedence
+	   over AEROSPACE_WINDOW_ID and AEROSPACE_WORKSPACE environment variables.
+
+ARGUMENTS
+       on, off
+	   on means enter fullscreen mode. off means exit fullscreen mode.  Toggle between the two
+	   if not specified
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 		     AEROSPACE-FULLSCREEN(1)

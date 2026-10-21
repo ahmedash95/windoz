@@ -1,0 +1,16 @@
+---
+source: crates/windoz-tree/tests/layout.rs
+expression: "layout_report(&t, odd_rect(), &odd_gaps(), 0.0)"
+---
+rect: 13.5 25 1001 777
+gaps: inner 7/5 outer 5 2.5 3 9
+accordion-padding: 0
+
+v_master_stack
+├── window 1
+├── window 2
+└── window 3
+
+window 1: x=19 y=28 w=993 h=380
+window 2: x=19 y=413 w=493 h=380
+window 3: x=519 y=413 w=493 h=380

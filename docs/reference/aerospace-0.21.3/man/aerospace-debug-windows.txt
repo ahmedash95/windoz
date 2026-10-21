@@ -1,0 +1,55 @@
+AEROSPACE-DEBUG-WINDOWS(1)		  AeroSpace Manual		  AEROSPACE-DEBUG-WINDOWS(1)
+
+NAME
+       aerospace-debug-windows - Interactive command to record Accessibility API debug information
+       to create bug reports
+
+SYNOPSIS
+       aerospace debug-windows [-h|--help] [--window-id <window-id>]
+
+DESCRIPTION
+       Interactive command to record Accessibility API debug information to create bug reports
+
+       Use this command output to report bug reports about incorrect windows handling (e.g. some
+       windows are floated when they shouldn’t).
+
+       The intended usage is the following:
+
+	1. Run the command to start the debug session recording
+
+	2. Focus problematic window or make the window appear.
+
+	3. Run the command one more time to stop the debug session recording and print the results
+
+       debug-windows command is not stable API.  Please don’t rely on the command existence and
+       output format.  The only intended use case is to report bugs about incorrect windows
+       handling.
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --window-id <window-id>
+	   Print debug information of the specified window right away.	Usage of this flag disables
+	   interactive mode.
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 		  AEROSPACE-DEBUG-WINDOWS(1)

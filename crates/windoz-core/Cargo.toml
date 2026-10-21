@@ -1,0 +1,18 @@
+[package]
+name = "windoz-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+windoz-types.workspace = true
+windoz-tree.workspace = true
+windoz-command.workspace = true
+windoz-config.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+proptest.workspace = true

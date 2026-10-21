@@ -1,0 +1,134 @@
+AEROSPACE-MOVE(1)			  AeroSpace Manual			   AEROSPACE-MOVE(1)
+
+NAME
+       aerospace-move - Move the focused window in the given direction
+
+SYNOPSIS
+       aerospace move [-h|--help] [--window-id <window-id>] [--boundaries <boundary>]
+		      [--boundaries-action <boundary-action>] [--fail-if-fullscreen]
+		      [--fail-if-macos-native-fullscreen] (left|down|up|right)
+
+DESCRIPTION
+       Move the focused window in the given direction. See the "Examples" section for more details.
+
+       Deprecated name: move-through
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --window-id <window-id>
+	   Act on the specified window instead of the focused window.  The flag takes precedence
+	   over AEROSPACE_WINDOW_ID and AEROSPACE_WORKSPACE environment variables.
+
+       --boundaries <boundary>
+	   Defines move boundaries.
+	   <boundary> possible values: (workspace|all-monitors-outer-frame).
+	   The default is: workspace
+
+       --boundaries-action <boundary-action>
+	   Defines the behavior when requested to move across the <boundary>.
+	   <boundary-action> possible values: (stop|fail|create-implicit-container).
+	   The default is: create-implicit-container
+
+       --fail-if-fullscreen
+	   Exit with non-zero code if the target window is fullscreen by the fullscreen command.
+
+       --fail-if-macos-native-fullscreen
+	   Exit with non-zero code if the target window is in macOS native fullscreen.
+
+EXAMPLES
+	1. Given this layout
+
+	       h_tiles
+	       ├── window 1 (focused)
+	       └── window 2
+
+	   move right will result in the following layout
+
+	       h_tiles
+	       ├── window 2
+	       └── window 1 (focused)
+
+	2. Given this layout
+
+	       h_tiles
+	       ├── window 1
+	       ├── window 2 (focused)
+	       └── v_tiles
+		   ├── window 3
+		   └── window 4
+
+	   move right will result in the following layout
+
+	       h_tiles
+	       ├── window 1
+	       └── v_tiles
+		   ├── window 3
+		   ├── window 2 (focused)
+		   └── window 4
+
+	3. Given this layout
+
+	       h_tiles
+	       ├── window 1
+	       └── v_tiles
+		   ├── window 3
+		   ├── window 2 (focused)
+		   └── window 4
+
+	   move left will result in the following layout
+
+	       h_tiles
+	       ├── window 1
+	       ├── window 2 (focused)
+	       └── v_tiles
+		   ├── window 3
+		   └── window 4
+
+	4. Implicit container example
+
+	   In some cases, move needs to implicitly create a container to fulfill your command.
+
+	   Given this layout
+
+	       h_tiles
+	       ├── window 1
+	       ├── window 2 (focused)
+	       └── window 3
+
+	   move up will result in the following layout
+
+	       v_tiles
+	       ├── window 2 (focused)
+	       └── h_tiles
+		   ├── window 1
+		   └── window 3
+
+	   v_tiles is an implicitly created container.
+
+	   Remark: If --boundaries is set to all-monitors-outer-frame and there is a monitor in the
+	   up direction, the implicit container isn’t created.
+
+	   Instead, window 2 would be moved to the monitor above the current.
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 			   AEROSPACE-MOVE(1)

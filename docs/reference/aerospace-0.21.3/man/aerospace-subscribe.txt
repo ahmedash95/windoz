@@ -1,0 +1,76 @@
+AEROSPACE-SUBSCRIBE(1)			  AeroSpace Manual		      AEROSPACE-SUBSCRIBE(1)
+
+NAME
+       aerospace-subscribe - Subscribe to AeroSpace events and receive notifications via socket
+
+SYNOPSIS
+       aerospace subscribe [-h|--help] [--all] [--no-send-initial] [<event>...]
+
+DESCRIPTION
+       Subscribe to AeroSpace events and receive notifications via socket
+
+       This command connects to the AeroSpace server and receives real-time event notifications as
+       JSON lines.  The connection remains open until terminated (e.g., via Ctrl+C).
+
+       On connect, the current state is sent immediately (focus-changed with current
+       window/workspace, mode-changed with current mode, etc.).
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --all
+	   Subscribe to all event types
+
+       --no-send-initial
+	   Do not send the initial state on connect
+
+ARGUMENTS
+       The following events can be subscribed to:
+
+       focus-changed
+	   Fired when window focus changes. Includes windowId, workspace.
+
+       focused-monitor-changed
+	   Fired when the focused monitor changes. Includes workspace, monitorId.
+
+       focused-workspace-changed
+	   Fired when the focused workspace changes. Includes workspace, prevWorkspace.
+
+       mode-changed
+	   Fired when the binding mode changes. Includes mode.
+
+       window-detected
+	   Fired when a new window is detected. Includes windowId, workspace, appBundleId, appName.
+
+       binding-triggered
+	   Fired when a keyboard binding is triggered. Includes binding, mode.
+
+OUTPUT FORMAT
+       Events are output as JSON lines (one JSON object per line):
+
+	   {"_event":"focused-monitor-changed","monitorId":1,"workspace":"M"}
+	   {"_event":"focused-workspace-changed","prevWorkspace":"M","workspace":"M"}
+	   {"_event":"mode-changed","mode":"main"}
+	   {"_event":"focus-changed","windowId":28218,"workspace":"M"}
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 		      AEROSPACE-SUBSCRIBE(1)

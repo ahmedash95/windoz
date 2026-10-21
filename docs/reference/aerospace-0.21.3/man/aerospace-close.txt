@@ -1,0 +1,45 @@
+AEROSPACE-CLOSE(1)			  AeroSpace Manual			  AEROSPACE-CLOSE(1)
+
+NAME
+       aerospace-close - Close the focused window
+
+SYNOPSIS
+       aerospace close [-h|--help] [--quit-if-last-window] [--window-id <window-id>]
+
+DESCRIPTION
+       Close the focused window
+
+       Normally, you don’t need to use this command, because macOS offers its own cmd+w binding.
+       You might want to use the command from CLI for scripting purposes
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --quit-if-last-window
+	   Quit the app instead of closing if it’s the last window of the app
+
+       --window-id <window-id>
+	   Act on the specified window instead of the focused window.  The flag takes precedence
+	   over AEROSPACE_WINDOW_ID and AEROSPACE_WORKSPACE environment variables.
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 			  AEROSPACE-CLOSE(1)

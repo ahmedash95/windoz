@@ -1,0 +1,41 @@
+AEROSPACE(1)				  AeroSpace Manual				AEROSPACE(1)
+
+NAME
+       aerospace - i3-like tiling window manager for macOS
+
+SYNOPSIS
+       aerospace [-h|--help] [-v|--version] <subcommand> [<subcommand-options>...] [<subcommand-arguments>...]
+
+DESCRIPTION
+       AeroSpace is an i3-like tiling window manager for macOS
+
+       aerospace command line program is used to manipulate AeroSpace and query its state.
+
+       See  <https://nikitabobko.github.io/AeroSpace/commands> for available <subcommand> options
+
+       See each <subcommand> individual man page for <subcommand-options> and <subcommand-arguments>
+
+OPTIONS
+       -h, --help
+	   Print help
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16 				AEROSPACE(1)

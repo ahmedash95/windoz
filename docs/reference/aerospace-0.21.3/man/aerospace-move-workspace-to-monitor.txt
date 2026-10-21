@@ -1,0 +1,61 @@
+AEROSPACE-MOVE-WORKSPACE-TO-MONITOR(1)	  AeroSpace Manual    AEROSPACE-MOVE-WORKSPACE-TO-MONITOR(1)
+
+NAME
+       aerospace-move-workspace-to-monitor - Move workspace to monitor targeted by relative
+       direction, by order, or by pattern.
+
+SYNOPSIS
+       aerospace move-workspace-to-monitor [-h|--help] [--workspace <workspace>] [--wrap-around] (left|down|up|right)
+       aerospace move-workspace-to-monitor [-h|--help] [--workspace <workspace>] [--wrap-around] (next|prev)
+       aerospace move-workspace-to-monitor [-h|--help] [--workspace <workspace>] [--] <monitor-pattern>...
+
+DESCRIPTION
+       Move workspace to monitor targeted by relative direction, by order, or by pattern.  Focus
+       follows the focused workspace, so the workspace stays focused.
+
+       The command fails for workspaces that have monitor force assignment.
+
+OPTIONS
+       -h, --help
+	   Print help
+
+       --wrap-around
+	   Allows to move workspace between first and last monitors
+
+       --workspace <workspace>
+	   Act on the specified workspace instead of the focused workspace.  The flag takes
+	   precedence over AEROSPACE_WINDOW_ID and AEROSPACE_WORKSPACE environment variables.
+
+ARGUMENTS
+       (left|down|up|right)
+	   Move workspace to monitor in direction relative to the focused monitor
+
+       (next|prev)
+	   Move the workspace to next or prev monitor.	'next' or 'prev' monitor is calculated
+	   relative to the monitor <workspace> currently belongs to.
+
+       <monitor-pattern>
+	   Find the first matching monitor and move the workspace there.  Multiple monitor patterns
+	   is useful for different monitor configurations.  Monitor patterns follow the same format
+	   as in workspace-to-monitor-force-assignment config option
+
+RESOURCES
+       Project homepage:  <https://github.com/nikitabobko/AeroSpace>
+       Guide:  <https://nikitabobko.github.io/AeroSpace/guide>
+
+BUGS
+       Bugs can be reported to
+       <https://github.com/nikitabobko/AeroSpace/discussions/categories/potential-bugs>
+
+       Maintainers will move verified bugs to  <https://github.com/nikitabobko/AeroSpace/issues>
+
+LICENSE
+       Copyright © 2023 Nikita Bobko
+       Free use of this software is granted under the terms of the MIT License
+       You can find the full text of AeroSpace license and its dependencies in the 'legal' directory
+       of the distributed zip archive.
+
+AUTHOR
+       Nikita Bobko and contributors
+
+AeroSpace				     2026-07-16       AEROSPACE-MOVE-WORKSPACE-TO-MONITOR(1)
