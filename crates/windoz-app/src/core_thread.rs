@@ -534,6 +534,13 @@ impl<P: PlatformOps> Core<P> {
     }
 }
 
+/// `WINDOZ_DRY_RUN=1`: observe and compute everything, but apply no effects (no frames, focus,
+/// hotkeys, exec) and persist no state.
+pub fn dry_run() -> bool {
+    static DRY_RUN: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *DRY_RUN.get_or_init(|| std::env::var_os("WINDOZ_DRY_RUN").is_some_and(|v| v == "1"))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -578,11 +585,4 @@ mod tests {
         );
         std::fs::remove_dir_all(&dir).unwrap();
     }
-}
-
-/// `WINDOZ_DRY_RUN=1`: observe and compute everything, but apply no effects (no frames, focus,
-/// hotkeys, exec) and persist no state.
-pub fn dry_run() -> bool {
-    static DRY_RUN: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *DRY_RUN.get_or_init(|| std::env::var_os("WINDOZ_DRY_RUN").is_some_and(|v| v == "1"))
 }
