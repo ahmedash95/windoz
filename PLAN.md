@@ -10,7 +10,6 @@ Reference material in this repo:
 | `docs/reference/aerospace-0.21.3/default-config.toml` | Upstream default config. windoz builds it in as its fallback config. |
 | `docs/reference/aerospace-0.21.3/help.txt` | Top-level command list |
 | `fixtures/user-config/aerospace.toml` | Your config. It must parse with no errors, and it's the source for the windoz version written in phase 6. |
-| `fixtures/user-config/scripts/*.sh` | Your helper scripts: the behaviour spec for the phase 6 built-in features. They're never run. |
 
 AeroSpace is MIT-licensed, so reading its source for algorithms and app-specific workarounds is allowed. Keep its copyright notice in any file that ports logic closely.
 

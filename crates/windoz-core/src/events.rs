@@ -484,7 +484,7 @@ impl State {
         if self.config.remember_monitor_setups {
             let id = self.setup_id();
             if self.memory.active_setup.as_deref() != Some(id.as_str()) {
-                self.apply_monitor_setup(&id);
+                self.apply_monitor_setup(&id, true);
                 if let Some(w) = self.native_focus {
                     if self.window_visual_workspace(w).is_some() {
                         self.focus_window(w);
@@ -643,7 +643,11 @@ impl State {
         }
         if self.config.remember_monitor_setups {
             let id = self.setup_id();
-            self.apply_monitor_setup(&id);
+            // Started in another setup than last time (e.g. after a reboot at home): windows go
+            // where they were in this one. Same setup: the restore above already placed them.
+            let move_windows = self.config.restore_workspaces_on_startup
+                && self.memory.active_setup.as_deref() != Some(id.as_str());
+            self.apply_monitor_setup(&id, move_windows);
             if let Some(w) = focused {
                 self.focus_window(w);
             }

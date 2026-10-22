@@ -43,7 +43,7 @@ This is the user's real workstation. **AeroSpace is running** and manages their 
 ## References
 
 - `docs/reference/aerospace-0.21.3/man/*.txt` is the command spec, and `default-config.toml` is the upstream default config.
-- `fixtures/user-config/aerospace.toml` is the user's config: it must parse with zero errors. `fixtures/user-config/scripts/*.sh` describe the phase 6 built-in behaviour (layout presets, ghost windows, workspace memory, monitor setups, app placement).
+- `fixtures/user-config/aerospace.toml` is the user's config: it must parse with zero errors.
 - AeroSpace source (MIT): https://github.com/nikitabobko/AeroSpace. You may fetch files to port algorithms and app quirks (for example `Sources/AppBundle/tree/*`, `layout/*`, `model/*`, window heuristics in `MacWindow.swift`, `AxUiElementMock` …). Add `// Ported from AeroSpace (MIT), <file>` above closely ported logic.
 
 ## windoz-only config keys (phase 6), owned by command-config, consumed by core

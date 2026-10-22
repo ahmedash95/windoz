@@ -29,6 +29,11 @@ pub(crate) struct PersistedSetup {
     pub monitors: BTreeMap<String, String>,
     /// Workspaces that were visible.
     pub visible: Vec<String>,
+    /// Where each window (and each closed app) was in this setup. Windows go back there when the
+    /// setup is connected again.
+    pub windows: Vec<PersistedWindow>,
+    /// Workspace trees (window order, nesting, weights) in this setup.
+    pub trees: BTreeMap<String, TreeSnapshot>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -172,7 +177,16 @@ impl State {
     /// Match live windows to persisted ones: same id + app, then same app + title, then the
     /// app's first remembered workspace (`workspace-memory.sh restore`).
     pub fn plan_restore(&self, live: &[WindowInfo]) -> RestorePlan {
-        let entries = &self.memory.windows;
+        self.plan_placement(&self.memory.windows, live, true)
+    }
+
+    /// `by_app`: also send windows that match nothing to the app's remembered workspace.
+    fn plan_placement(
+        &self,
+        entries: &[PersistedWindow],
+        live: &[WindowInfo],
+        by_app: bool,
+    ) -> RestorePlan {
         let mut used = vec![false; entries.len()];
         let mut plan = RestorePlan::default();
         let apps: HashMap<WindowId, String> =
@@ -199,7 +213,7 @@ impl State {
             }
         }
         for w in live {
-            if plan.targets.contains_key(&w.id) {
+            if !by_app || plan.targets.contains_key(&w.id) {
                 continue;
             }
             let app = &apps[&w.id];
@@ -316,12 +330,16 @@ impl State {
             }
         } else {
             let mut counts: Vec<(String, usize)> = Vec::new();
-            for e in self
+            // Where the app was in this monitor setup, else anywhere.
+            let in_setup = self
                 .memory
-                .windows
-                .iter()
-                .filter(|e| e.app == app && e.id != id)
-            {
+                .active_setup
+                .as_ref()
+                .and_then(|s| self.memory.setups.get(s))
+                .map(|s| s.windows.as_slice())
+                .filter(|ws| ws.iter().any(|e| e.app == app && e.id != id));
+            let entries = in_setup.unwrap_or(&self.memory.windows);
+            for e in entries.iter().filter(|e| e.app == app && e.id != id) {
                 match counts.iter_mut().find(|(w, _)| *w == e.workspace) {
                     Some((_, c)) => *c += 1,
                     None => counts.push((e.workspace.clone(), 1)),
@@ -360,11 +378,18 @@ impl State {
         }
     }
 
-    /// Re-arrange workspaces for a monitor setup (`workspace-memory.sh apply_setup`). A setup
-    /// seen for the first time keeps the current arrangement and is remembered from now on.
-    pub fn apply_monitor_setup(&mut self, id: &str) {
+    /// Re-arrange workspaces for a monitor setup (`workspace-memory.sh apply_setup`): with
+    /// `move_windows`, windows first go back to the workspaces they had in that setup, then
+    /// workspaces go back to their monitors. A setup seen for the first time keeps the current
+    /// arrangement and is remembered from now on.
+    pub fn apply_monitor_setup(&mut self, id: &str, move_windows: bool) {
         match self.memory.setups.get(id).cloned() {
             Some(setup) => {
+                let window_moves = if move_windows {
+                    self.apply_setup_windows(&setup)
+                } else {
+                    0
+                };
                 let keys = self.monitor_setup_keys();
                 let monitor_of = |k: &str| keys.iter().position(|x| x == k);
                 let mut moves = 0;
@@ -404,7 +429,7 @@ impl State {
                 // The focused workspace stays visible (the script re-focuses it too).
                 self.keep_focused_workspace_visible();
                 self.notice(Notice::PlacementLog(format!(
-                    "setup {id}: {moves} workspace moves"
+                    "setup {id}: {window_moves} window moves, {moves} workspace moves"
                 )));
             }
             None => {
@@ -416,13 +441,97 @@ impl State {
         self.memory.active_setup = Some(id.to_string());
     }
 
+    /// Put windows back on the workspaces they had in `setup`, then rebuild the window order of
+    /// every workspace that received windows from the setup's trees. Returns the number of
+    /// windows moved.
+    fn apply_setup_windows(&mut self, setup: &PersistedSetup) -> usize {
+        if setup.windows.is_empty() {
+            return 0;
+        }
+        let live: Vec<WindowInfo> = self
+            .windows
+            .values()
+            .filter(|w| w.is_managed() && w.workspace.is_some())
+            .map(|w| w.info.clone())
+            .collect();
+        // Window ids only change across reboots and app relaunches, so outside startup a window
+        // that matches nothing was opened since and stays where it is.
+        let plan = self.plan_placement(&setup.windows, &live, self.startup_session);
+        let mut moved: Vec<(WindowId, String)> = plan
+            .targets
+            .iter()
+            .filter(|(id, ws)| {
+                self.windows.get(id).and_then(|w| w.workspace.as_ref()) != Some(*ws)
+            })
+            .map(|(id, ws)| (*id, ws.clone()))
+            .collect();
+        moved.sort();
+        let mut gained: HashSet<String> = HashSet::new();
+        for (id, target) in &moved {
+            let Some(win) = self.windows.get(id) else {
+                continue;
+            };
+            let from = win.workspace.clone().unwrap_or_default();
+            let app = self.app_key(win.info.pid);
+            self.place_window_on_workspace(*id, target, InsertPosition::AppendToRoot);
+            self.notice(Notice::PlacementLog(format!(
+                "{app} ({id}): {from} -> {target}"
+            )));
+            gained.insert(target.clone());
+        }
+        for ws in gained {
+            let Some(snap) = setup.trees.get(&ws) else {
+                continue;
+            };
+            let Some(old) = self.workspaces.get(&ws).map(|w| w.tree.clone()) else {
+                continue;
+            };
+            let kept: HashSet<WindowId> = plan
+                .id_map
+                .values()
+                .copied()
+                .filter(|new| old.contains(*new) && plan.targets.get(new) == Some(&ws))
+                .collect();
+            if kept.is_empty() {
+                continue;
+            }
+            let mut tree =
+                WorkspaceTree::from_snapshot(&remap_snapshot(snap, &plan.id_map), &|id| {
+                    kept.contains(&id)
+                });
+            for id in old.all_windows() {
+                if tree.contains(id) {
+                    continue;
+                }
+                match old.floating_frame(id) {
+                    Some(frame) if old.is_floating(id) => tree.insert_floating(id, frame),
+                    _ => tree.insert_tiling(id, InsertPosition::AppendToRoot),
+                }
+            }
+            if let Some(wsr) = self.workspaces.get_mut(&ws) {
+                wsr.tree = tree;
+            }
+        }
+        moved.len()
+    }
+
     fn record_monitor_setup(&mut self) {
         let id = self.setup_id();
         if self.memory.active_setup.as_deref() != Some(id.as_str()) {
             return;
         }
         let keys = self.monitor_setup_keys();
-        let mut setup = PersistedSetup::default();
+        let previous = self
+            .memory
+            .setups
+            .get(&id)
+            .map(|s| s.windows.clone())
+            .unwrap_or_default();
+        let mut setup = PersistedSetup {
+            windows: self.window_entries(&previous),
+            trees: self.tree_snapshots(),
+            ..Default::default()
+        };
         for ws in self.sorted_workspace_names() {
             let m = self.workspace_monitor(&ws);
             if let Some(k) = keys.get(m) {
@@ -435,6 +544,11 @@ impl State {
 
     /// Current window entries plus remembered entries of apps that have no windows now.
     fn current_window_entries(&self) -> Vec<PersistedWindow> {
+        self.window_entries(&self.memory.windows)
+    }
+
+    /// Current window entries plus the entries in `remembered` of apps that have no windows now.
+    fn window_entries(&self, remembered: &[PersistedWindow]) -> Vec<PersistedWindow> {
         let mut out = Vec::new();
         let mut apps_with_windows = HashSet::new();
         for w in self.windows.values() {
@@ -453,12 +567,20 @@ impl State {
                 workspace: ws,
             });
         }
-        for e in &self.memory.windows {
+        for e in remembered {
             if !apps_with_windows.contains(&e.app) {
                 out.push(e.clone());
             }
         }
         out
+    }
+
+    fn tree_snapshots(&self) -> BTreeMap<String, TreeSnapshot> {
+        self.workspaces
+            .iter()
+            .filter(|(_, w)| !w.tree.is_empty())
+            .map(|(n, w)| (n.clone(), w.tree.to_snapshot()))
+            .collect()
     }
 
     /// Update the in-memory state and emit `PersistState` when the document changed.
@@ -470,12 +592,7 @@ impl State {
             self.record_monitor_setup();
         }
         self.memory.windows = self.current_window_entries();
-        let trees: BTreeMap<String, TreeSnapshot> = self
-            .workspaces
-            .iter()
-            .filter(|(_, w)| !w.tree.is_empty())
-            .map(|(n, w)| (n.clone(), w.tree.to_snapshot()))
-            .collect();
+        let trees = self.tree_snapshots();
         let p = Persisted {
             version: PERSIST_VERSION,
             windows: self.memory.windows.clone(),

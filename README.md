@@ -18,7 +18,7 @@ windoz is a port of AeroSpace 0.21.3. Your `aerospace.toml` works as-is. Every A
 - **Tiling with emulated workspaces.** i3-style tree layouts (tiles and accordion), gaps, and workspaces that don't depend on macOS Spaces.
 - **AeroSpace-compatible.** Same TOML config, binding modes, callbacks, `on-window-detected` rules, and all 46 commands (`focus`, `move`, `join-with`, `layout`, `workspace`, `list-windows --json`, `subscribe`, …).
 - **Layout presets.** Cycle a workspace through fullscreen, column, rows and a 60/40 main-and-stack layout with one key. The choice is remembered per workspace.
-- **Remembers everything.** Each window's workspace, window order and layouts survive restarts and reboots. Each monitor setup (laptop only, office, home desk) keeps its own arrangement.
+- **Remembers everything.** Each window's workspace, window order and layouts survive restarts and reboots. Each monitor setup (laptop only, office, home desk) keeps its own arrangement, so plugging in or unplugging a monitor puts every window back where it was in that setup.
 - **Smart placement.** New windows open on their app's usual workspace, without flashing on the current one first.
 - **No ghost tiles.** Inactive native tabs and windows on other Spaces don't take up space.
 - **Menu bar.** Shows the current workspace and lists the ones in use. Also has launch at login, config reload and a window inspector.
@@ -50,7 +50,7 @@ windoz adds a few keys of its own. They're all on by default:
 layout-presets = ['fullscreen', 'column', 'rows', 'custom']   # order for `layout-preset --cycle`
 remember-layout-presets = true        # per workspace, per monitor setup
 restore-workspaces-on-startup = true  # windows, order and layouts survive restarts
-remember-monitor-setups = true        # each monitor combination keeps its arrangement
+remember-monitor-setups = true        # each monitor combination keeps its window placement
 ignore-offscreen-windows = true       # inactive tabs / other Spaces don't tile
 
 [layout-preset.custom]

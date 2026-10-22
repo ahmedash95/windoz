@@ -1,7 +1,6 @@
 # Lives at ~/.config/windoz/windoz.toml
-# windoz reads AeroSpace's config format. This is the AeroSpace config, ported: the helper scripts
-# (cycle-layout.sh, hide-ghost-windows.sh, workspace-memory.sh) are built into windoz now and are
-# switched on by the windoz-only settings further down. No exec-and-forget script calls are left.
+# Layout presets, workspace memory, monitor setups and app placement are built in: see the
+# windoz-only settings further down. No external scripts are needed.
 
 # Config version for compatibility and deprecations
 # See: https://nikitabobko.github.io/AeroSpace/guide#config-version
@@ -10,8 +9,6 @@ config-version = 2
 
 # You can use it to add commands that run after windoz startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
-# The old 'workspace-memory.sh restore' and 'watch' hooks are built in now:
-# see restore-workspaces-on-startup and remember-monitor-setups below.
 after-startup-command = []
 
 # Start windoz at login
@@ -63,9 +60,6 @@ persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B",
 # See: https://nikitabobko.github.io/AeroSpace/commands#mode
 on-mode-changed = []
 
-# The old 'hide-ghost-windows.sh' and 'workspace-memory.sh save' hooks (here and in
-# exec-on-workspace-change) are built in now: see ignore-offscreen-windows and
-# restore-workspaces-on-startup below.
 on-focus-changed = []
 exec-on-workspace-change = []
 
@@ -90,7 +84,7 @@ gaps.outer.bottom =     10
 gaps.outer.top =        10
 gaps.outer.right =      10
 
-# ---------- windoz-only settings (replace the helper scripts) ----------
+# ---------- windoz-only settings ----------
 
 # Layouts for 'layout-preset --cycle' (alt-ctrl-left), in cycle order. Built-in presets:
 #   fullscreen - every window fills the screen (root h_accordion)
@@ -108,15 +102,16 @@ layout-presets = ['fullscreen', 'column', 'rows', 'custom']
 remember-layout-presets = true
 
 # Invisible windows (inactive native tabs, minimized windows, windows on other macOS Spaces)
-# don't take up a tile. (was hide-ghost-windows.sh)
+# don't take up a tile.
 ignore-offscreen-windows = true
 
 # Put windows back on their workspaces, in their previous order, after windoz restarts; after a
-# reboot apps go back to their last workspace. (was workspace-memory.sh save/restore)
+# reboot apps go back to their last workspace.
 restore-workspaces-on-startup = true
 
-# Each monitor setup keeps its own workspace <-> monitor arrangement and visible workspaces, and it
-# is restored when that setup is connected again. (was workspace-memory.sh watch)
+# Each monitor setup (laptop only, laptop + external, two externals with the lid closed...) keeps
+# its own arrangement: which workspace each window is on, window order, which monitor each
+# workspace is on and which ones are showing. Plugging a setup in again puts it all back.
 remember-monitor-setups = true
 
 # Show the mode name in a HUD when the binding mode changes
@@ -332,7 +327,7 @@ show-mode-hud = false
 # that workspace's layout: they join the app's windows when those are all on one workspace,
 # otherwise go to the app's last workspace; they stay put when the app already has a window on the
 # current workspace or is spread over several. Dialogs and floating windows stay put. Focus follows
-# the window if you were using that app. (was workspace-memory.sh place)
+# the window if you were using that app. In each monitor setup the app's workspace there wins.
 # [[on-window-detected]] rules you add run first and win over this.
 # Windows already open when windoz starts are handled by restore-workspaces-on-startup instead.
 [app-workspace-memory]

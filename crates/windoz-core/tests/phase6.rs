@@ -1,5 +1,5 @@
 //! Phase 6 built-ins: layout presets, ghost windows, workspace memory, monitor setups and app
-//! workspace memory (the behaviour of fixtures/user-config/scripts/*.sh).
+//! workspace memory.
 
 mod common;
 
@@ -548,4 +548,135 @@ fn restart_restores_workspaces_with_the_plain_default_config() {
     assert_eq!(h1.workspace_of(1).as_deref(), Some("1"));
     assert_eq!(h1.workspace_of(2).as_deref(), Some("4"));
     assert_eq!(h1.workspace_of(3).as_deref(), Some("B"));
+}
+
+// ----- window placement per monitor setup -----
+
+fn office() -> Harness {
+    let mut h = Harness::with_config(USER_CONFIG);
+    h.start(
+        vec![laptop(), external()],
+        apps(),
+        vec![
+            win_at(1, 100, "term", center_of(&laptop())),
+            win_at(2, 200, "chrome", center_of(&laptop())),
+            win_at(3, 100, "term 2", center_of(&laptop())),
+        ],
+        Some(1),
+    );
+    h
+}
+
+fn plug(h: &mut Harness, monitors: Vec<windoz_types::MonitorInfo>) {
+    h.monitors = monitors.clone();
+    h.event(PlatformEvent::MonitorsChanged(monitors));
+}
+
+#[test]
+fn windows_go_back_to_their_workspace_in_each_setup() {
+    let mut h = office();
+    h.ok("move-node-to-workspace --window-id 2 C");
+    // Laptop only: chrome lives on 3 there.
+    plug(&mut h, vec![laptop()]);
+    assert_eq!(h.workspace_of(2).as_deref(), Some("C"), "first time: nothing moves");
+    h.ok("move-node-to-workspace --window-id 2 3");
+    plug(&mut h, vec![laptop(), external()]);
+    assert_eq!(h.workspace_of(2).as_deref(), Some("C"), "office placement");
+    assert!(
+        h.placement_logs()
+            .iter()
+            .any(|l| l == "com.google.Chrome (2): 3 -> C"),
+        "{:?}",
+        h.placement_logs()
+    );
+    plug(&mut h, vec![laptop()]);
+    assert_eq!(h.workspace_of(2).as_deref(), Some("3"), "laptop placement");
+    assert_eq!(h.workspace_of(1).as_deref(), Some("1"), "untouched");
+}
+
+#[test]
+fn windows_opened_since_stay_put_on_a_setup_switch() {
+    let mut h = office();
+    plug(&mut h, vec![laptop()]);
+    h.open(win(9, 100, "term 3"));
+    h.ok("move-node-to-workspace --window-id 9 5");
+    plug(&mut h, vec![laptop(), external()]);
+    assert_eq!(
+        h.workspace_of(9).as_deref(),
+        Some("5"),
+        "the office setup never saw this window, so it doesn't join Ghostty's office workspace"
+    );
+}
+
+#[test]
+fn window_order_comes_back_with_the_setup() {
+    let mut h = office();
+    h.ok("move-node-to-workspace --window-id 2 C");
+    h.ok("move-node-to-workspace --window-id 3 C");
+    h.ok("focus --window-id 3");
+    h.ok("move left");
+    assert_eq!(h.dfs("C"), vec![3, 2]);
+    plug(&mut h, vec![laptop()]);
+    h.ok("move-node-to-workspace --window-id 2 4");
+    h.ok("move-node-to-workspace --window-id 3 4");
+    assert_eq!(h.dfs("4"), vec![2, 3]);
+    plug(&mut h, vec![laptop(), external()]);
+    assert_eq!(h.dfs("C"), vec![3, 2], "office order, not move order");
+}
+
+#[test]
+fn starting_in_another_setup_uses_that_setups_placement() {
+    let mut h = office();
+    h.ok("move-node-to-workspace --window-id 2 C");
+    plug(&mut h, vec![laptop()]);
+    h.ok("move-node-to-workspace --window-id 2 3");
+    let state = h.persisted.clone().unwrap();
+    // Restart (or reboot) while docked in the office again.
+    let mut h2 = Harness::with_config_and_state(USER_CONFIG, Some(state.clone()));
+    h2.start(
+        vec![laptop(), external()],
+        apps(),
+        vec![
+            win_at(1, 100, "term", center_of(&laptop())),
+            win_at(2, 200, "chrome", center_of(&laptop())),
+        ],
+        Some(1),
+    );
+    assert_eq!(h2.workspace_of(2).as_deref(), Some("C"));
+    // Restart on the laptop: the last placement, no setup moves.
+    let mut h3 = Harness::with_config_and_state(USER_CONFIG, Some(state));
+    h3.start(
+        vec![laptop()],
+        apps(),
+        vec![win(1, 100, "term"), win(2, 200, "chrome")],
+        Some(1),
+    );
+    assert_eq!(h3.workspace_of(2).as_deref(), Some("3"));
+}
+
+#[test]
+fn new_windows_follow_the_apps_workspace_in_this_setup() {
+    let mut h = office();
+    h.open(win(5, 300, "Slack | general"));
+    h.ok("move-node-to-workspace --window-id 5 A");
+    h.close(5);
+    h.event(PlatformEvent::AppTerminated { pid: 300 });
+    plug(&mut h, vec![laptop()]);
+    h.launch(app(301, "com.tinyspeck.slackmacgap", "Slack"));
+    h.open(win(6, 301, "Slack | general"));
+    h.ok("move-node-to-workspace --window-id 6 S");
+    h.close(6);
+    h.event(PlatformEvent::AppTerminated { pid: 301 });
+
+    plug(&mut h, vec![laptop(), external()]);
+    h.launch(app(302, "com.tinyspeck.slackmacgap", "Slack"));
+    h.open(win(7, 302, "Slack | random"));
+    assert_eq!(h.workspace_of(7).as_deref(), Some("A"), "office");
+    h.close(7);
+    h.event(PlatformEvent::AppTerminated { pid: 302 });
+
+    plug(&mut h, vec![laptop()]);
+    h.launch(app(303, "com.tinyspeck.slackmacgap", "Slack"));
+    h.open(win(8, 303, "Slack | random"));
+    assert_eq!(h.workspace_of(8).as_deref(), Some("S"), "laptop");
 }
