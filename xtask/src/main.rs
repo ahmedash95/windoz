@@ -4,6 +4,7 @@
 //! cargo xtask bundle [--release]   build + assemble + sign dist/windoz.app
 //! cargo xtask dmg                  release bundle → dist/windoz-<version>.dmg
 //! cargo xtask install              release bundle → ~/Applications/windoz.app + ~/.local/bin/windoz
+//! cargo xtask deploy               release bundle → /Applications/windoz.app, restart the running app
 //! cargo xtask create-dev-cert      create the self-signed `windoz-dev` code-signing identity
 //! ```
 //!
@@ -34,6 +35,7 @@ fn main() -> ExitCode {
         "bundle" => bundle(release).map(|_| ()),
         "dmg" => dmg(),
         "install" => install(),
+        "deploy" => deploy(),
         "create-dev-cert" => create_dev_cert(),
         "icon" => {
             let out = root().join("dist/windoz.icns");
@@ -64,6 +66,7 @@ fn print_help() {
          bundle [--release]  Build windoz-app + windoz CLI, assemble and sign dist/windoz.app\n\
          dmg                 Release bundle, then dist/windoz-{VERSION}.dmg\n\
          install             Release bundle, copy to ~/Applications, symlink ~/.local/bin/windoz\n\
+         deploy              Release bundle, replace /Applications/windoz.app, restart the running app\n\
          create-dev-cert     Create the self-signed '{DEV_IDENTITY}' code-signing identity (login keychain)\n\
          icon                Only render dist/windoz.icns"
     );
@@ -387,6 +390,120 @@ fn install() -> Result {
         println!("note: {} isn't on your PATH.", bin.display());
     }
     Ok(())
+}
+
+// ---------------------------------------------------------------------------------------------
+// deploy
+
+const DEPLOY_DEST: &str = "/Applications/windoz.app";
+const QUIT_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
+const READY_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(15);
+
+/// Build, quit the running windoz (SIGTERM: it brings hidden windows back on screen first),
+/// replace /Applications/windoz.app and launch it again.
+fn deploy() -> Result {
+    let app = bundle(true)?;
+    let dest = PathBuf::from(DEPLOY_DEST);
+    let was_running = quit_running()?;
+
+    // Copy next to the destination first so a failed copy never leaves no app at all.
+    let staged = dest.with_extension("app.new");
+    if staged.exists() {
+        std::fs::remove_dir_all(&staged)
+            .map_err(|e| format!("remove {}: {e}", staged.display()))?;
+    }
+    run(Command::new("ditto").arg(&app).arg(&staged))?;
+    if dest.exists() {
+        std::fs::remove_dir_all(&dest).map_err(|e| format!("remove {}: {e}", dest.display()))?;
+    }
+    std::fs::rename(&staged, &dest)
+        .map_err(|e| format!("rename {} -> {}: {e}", staged.display(), dest.display()))?;
+    println!("==> installed {}", dest.display());
+
+    run(Command::new("open").arg(&dest))?;
+    println!("==> launched {}", dest.display());
+    wait_until_ready(&dest.join("Contents/MacOS/windoz"));
+    if !was_running {
+        println!("note: windoz wasn't running before; it is now.");
+    }
+    if !has_dev_identity() {
+        println!(
+            "note: ad-hoc signed, so macOS may ask for Accessibility again. \
+             `cargo xtask create-dev-cert` makes the grant stick across deploys."
+        );
+    }
+    Ok(())
+}
+
+fn running_pids() -> Vec<String> {
+    Command::new("pgrep")
+        .args(["-x", "windoz-app"])
+        .output()
+        .map(|o| {
+            String::from_utf8_lossy(&o.stdout)
+                .split_whitespace()
+                .map(str::to_string)
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// Ask every running windoz-app to quit and wait for it. Returns whether one was running.
+fn quit_running() -> Result<bool> {
+    let pids = running_pids();
+    if pids.is_empty() {
+        return Ok(false);
+    }
+    println!("==> quitting running windoz (pid {})", pids.join(", "));
+    run(Command::new("kill").arg("-TERM").args(&pids))?;
+    let start = std::time::Instant::now();
+    while start.elapsed() < QUIT_TIMEOUT {
+        if running_pids().is_empty() {
+            return Ok(true);
+        }
+        std::thread::sleep(std::time::Duration::from_millis(200));
+    }
+    let left = running_pids();
+    eprintln!(
+        "warning: windoz didn't quit within {}s; killing pid {}",
+        QUIT_TIMEOUT.as_secs(),
+        left.join(", ")
+    );
+    run(Command::new("kill").arg("-KILL").args(&left))?;
+    Ok(true)
+}
+
+/// Poll the new server through its own CLI until it manages windows. The server answers
+/// `--version` while it still waits for Accessibility, so ask for real state instead.
+fn wait_until_ready(cli: &Path) {
+    let start = std::time::Instant::now();
+    let mut last_err = String::new();
+    while start.elapsed() < READY_TIMEOUT {
+        if let Ok(out) = Command::new(cli)
+            .args(["list-workspaces", "--focused"])
+            .output()
+        {
+            if out.status.success() {
+                println!(
+                    "==> windoz is managing windows (focused workspace {})",
+                    String::from_utf8_lossy(&out.stdout).trim()
+                );
+                return;
+            }
+            last_err = String::from_utf8_lossy(&out.stderr).trim().to_string();
+        }
+        std::thread::sleep(std::time::Duration::from_millis(300));
+    }
+    if last_err.contains("Accessibility") {
+        println!(
+            "==> ACTION NEEDED: grant windoz Accessibility access (System Settings → Privacy & Security → Accessibility). windoz continues by itself once granted."
+        );
+    } else {
+        println!(
+            "note: windoz didn't answer within {}s: {last_err}",
+            READY_TIMEOUT.as_secs()
+        );
+    }
 }
 
 // ---------------------------------------------------------------------------------------------
