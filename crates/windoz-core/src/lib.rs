@@ -60,11 +60,13 @@ pub struct CommandOutput {
 pub enum Notice {
     /// Send this JSON line to every `subscribe` client that asked for `event`.
     Broadcast { event: SubscribeEvent, json: String },
-    /// Menu-bar status: focused workspace, current mode, enabled flag.
+    /// Menu-bar status: focused workspace, current mode, enabled flag, and the workspaces worth
+    /// showing (non-empty ones plus the focused one) in display order.
     Status {
         workspace: String,
         mode: String,
         enabled: bool,
+        workspaces: Vec<WorkspaceStatus>,
     },
     /// Config failed to load/reload; show the GPUI error window unless `no_gui`.
     ConfigErrors {
@@ -81,6 +83,18 @@ pub enum Notice {
     WatchConfig(Option<PathBuf>),
     /// Append a line to ~/Library/Logs/windoz/placement.log (restores, setup changes, moves).
     PlacementLog(String),
+}
+
+/// One workspace in the menu-bar status.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct WorkspaceStatus {
+    pub name: String,
+    pub focused: bool,
+    /// Shown on some monitor (several can be in a multi-monitor setup).
+    pub visible: bool,
+    /// 1-based `%{monitor-id}` the workspace belongs to.
+    pub monitor_id: u32,
+    pub window_count: usize,
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]

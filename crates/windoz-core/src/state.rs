@@ -9,7 +9,7 @@ use windoz_types::{AppInfo, Effect, HotkeyId, Pid, WindowId};
 use crate::memory::Memory;
 use crate::model::{FrozenFocus, Mon, PointKey, Win, Ws};
 use crate::mouse::Drag;
-use crate::{Notice, Output, WmInit};
+use crate::{Notice, Output, WmInit, WorkspaceStatus};
 
 /// The built-in default config (upstream AeroSpace default), used for `config --get` queries
 /// when no config file exists.
@@ -76,7 +76,7 @@ pub(crate) struct State {
     pub pending_raise: Vec<WindowId>,
 
     pub pending_mode_callbacks: u32,
-    pub last_status: Option<(String, String, bool)>,
+    pub last_status: Option<(String, String, bool, Vec<WorkspaceStatus>)>,
     pub last_persisted: Option<String>,
     pub mouse_tracking: bool,
 }
@@ -242,15 +242,45 @@ impl State {
     pub fn push_status(&mut self) {
         let ws = self.focus.workspace.clone();
         let mode = self.mode.clone().unwrap_or_else(|| "main".to_string());
-        let st = (ws, mode, self.enabled);
+        let workspaces = self.status_workspaces(&ws);
+        let st = (ws, mode, self.enabled, workspaces);
         if self.last_status.as_ref() != Some(&st) {
             self.last_status = Some(st.clone());
             self.notice(Notice::Status {
                 workspace: st.0,
                 mode: st.1,
                 enabled: st.2,
+                workspaces: st.3,
             });
         }
+    }
+
+    /// Workspaces for the menu bar: every non-empty one plus the focused one, in the same order
+    /// as `list-workspaces`. Empty persistent workspaces are left out.
+    fn status_workspaces(&self, focused: &str) -> Vec<WorkspaceStatus> {
+        let visible = self.visible_workspaces();
+        self.sorted_workspace_names()
+            .into_iter()
+            .filter(|name| name == focused || !self.ws_is_empty(name))
+            .map(|name| {
+                let window_count = self
+                    .workspaces
+                    .get(&name)
+                    .map_or(0, |w| w.tree.all_windows().len())
+                    + self.special_windows_of(&name).len();
+                let monitor_id = self
+                    .monitors
+                    .get(self.workspace_monitor(&name))
+                    .map_or(1, |m| m.id);
+                WorkspaceStatus {
+                    focused: name == focused,
+                    visible: visible.contains(&name),
+                    monitor_id,
+                    window_count,
+                    name,
+                }
+            })
+            .collect()
     }
 
     /// App identity used by workspace memory: bundle id, falling back to the app name.

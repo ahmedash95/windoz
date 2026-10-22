@@ -228,17 +228,43 @@ pub fn apply_volume(action: &VolumeAction) {
 // start at login (SMAppService.mainApp, macOS 13+)
 // ---------------------------------------------------------------------------------------------
 
-pub fn set_start_at_login(enabled: bool) {
+fn main_app_service() -> Option<Retained<AnyObject>> {
     let Some(cls) = AnyClass::get(c"SMAppService") else {
         tracing::warn!("start-at-login: SMAppService unavailable");
-        return;
+        return None;
     };
     // SAFETY: +[SMAppService mainAppService] returns an autoreleased SMAppService.
     let service: Option<Retained<AnyObject>> = unsafe { msg_send![cls, mainAppService] };
-    let Some(service) = service else {
+    if service.is_none() {
         tracing::warn!("start-at-login: no main app service");
+    }
+    service
+}
+
+/// SMAppServiceStatus: 0 notRegistered, 1 enabled, 2 requiresApproval, 3 notFound.
+fn service_status(service: &AnyObject) -> isize {
+    // SAFETY: -[SMAppService status] returns an NSInteger enum.
+    unsafe { msg_send![service, status] }
+}
+
+/// Whether windoz is registered to launch at login (System Settings → General → Login Items).
+pub fn start_at_login_enabled() -> bool {
+    main_app_service().is_some_and(|s| service_status(&s) == 1)
+}
+
+pub fn set_start_at_login(enabled: bool) {
+    let Some(service) = main_app_service() else {
         return;
     };
+    let status = service_status(&service);
+    // Registering twice is harmless but unregistering something never registered fails with
+    // "Operation not permitted", so only act on a real change.
+    if enabled == (status == 1) {
+        return;
+    }
+    if !enabled && status != 1 && status != 2 {
+        return;
+    }
     let mut err: *mut NSError = std::ptr::null_mut();
     // SAFETY: -registerAndReturnError: / -unregisterAndReturnError: take an NSError** out param.
     let ok: bool = unsafe {

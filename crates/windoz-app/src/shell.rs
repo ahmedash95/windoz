@@ -155,9 +155,13 @@ fn config_path_label(cx: &App) -> Option<String> {
 
 fn handle_ui(cx: &mut App, msg: UiMsg) {
     match msg {
-        UiMsg::Status { title, enabled } => {
+        UiMsg::Status {
+            workspaces,
+            mode,
+            enabled,
+        } => {
             if let Some(item) = &cx.global::<Shell>().status_item {
-                item.set_status(&title, enabled);
+                item.set_workspaces(&workspaces, Some(&mode), enabled);
             }
         }
         UiMsg::ConfigErrors(errors) => {
@@ -207,6 +211,14 @@ fn on_menu(cx: &mut App, action: MenuAction) {
             ui::show_debug_windows(cx, Rc::new(|cx| send_core(cx, AppCommand::DebugDump)));
         }
         MenuAction::Quit => request_quit(cx),
+        MenuAction::ToggleLaunchAtLogin => send_core(
+            cx,
+            AppCommand::SetLaunchAtLogin(!windoz_macos::start_at_login_enabled()),
+        ),
+        MenuAction::FocusWorkspace(name) => send_core(
+            cx,
+            AppCommand::RunCommand(vec!["workspace".into(), "--".into(), name]),
+        ),
     }
 }
 

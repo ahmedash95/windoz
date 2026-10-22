@@ -20,6 +20,7 @@ mod app_thread;
 mod ax;
 mod cgwindows;
 pub mod classify;
+pub mod drag_icon;
 mod effects;
 mod ffi;
 pub mod geometry;
@@ -289,6 +290,16 @@ pub fn is_trusted(prompt: bool) -> bool {
     unsafe { AXIsProcessTrustedWithOptions(Some(dict.as_opaque())) }
 }
 
+/// Whether windoz is registered as a login item (`SMAppService.mainApp` is enabled).
+pub fn start_at_login_enabled() -> bool {
+    effects::start_at_login_enabled()
+}
+
+/// Register or unregister windoz as a login item right away.
+pub fn set_start_at_login(enabled: bool) {
+    effects::set_start_at_login(enabled)
+}
+
 /// Open System Settings → Privacy & Security → Accessibility.
 pub fn open_accessibility_settings() {
     let url = NSURL::URLWithString(ns_string!(
@@ -334,7 +345,7 @@ pub mod status_item {
     use objc2::MainThreadMarker;
 
     /// Menu actions reported back to the app.
-    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(Debug, Clone, PartialEq, Eq)]
     pub enum MenuAction {
         ToggleEnabled,
         ReloadConfig,
@@ -342,6 +353,20 @@ pub mod status_item {
         OpenLogs,
         ShowDebugWindows,
         Quit,
+        /// "Launch at login" was clicked; the checkmark shows the current state.
+        ToggleLaunchAtLogin,
+        /// A workspace was picked from the menu's workspace list.
+        FocusWorkspace(String),
+    }
+
+    /// One workspace shown in the menu-bar title and the menu's workspace list.
+    #[derive(Debug, Clone, PartialEq, Eq)]
+    pub struct WorkspaceEntry {
+        pub name: String,
+        pub focused: bool,
+        /// Shown on a monitor (several can be in a multi-monitor setup).
+        pub visible: bool,
+        pub window_count: usize,
     }
 
     pub struct StatusItem {
@@ -366,6 +391,20 @@ pub mod status_item {
         pub fn set_status(&self, title: &str, enabled: bool) {
             if let Some(inner) = &self.inner {
                 inner.set_status(title, enabled);
+            }
+        }
+
+        /// Show `entries` in the menu bar (focused one bold, ones visible on another monitor in
+        /// the normal color, the rest dimmed) and as a clickable list at the top of the menu.
+        /// `mode` is appended when it isn't the main mode. Empty `entries` shows `windoz`.
+        pub fn set_workspaces(
+            &self,
+            entries: &[WorkspaceEntry],
+            mode: Option<&str>,
+            enabled: bool,
+        ) {
+            if let Some(inner) = &self.inner {
+                inner.set_workspaces(entries, mode, enabled);
             }
         }
 

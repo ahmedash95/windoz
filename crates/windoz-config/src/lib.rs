@@ -393,3 +393,25 @@ pub fn resolve_orientation(o: &DefaultOrientation, width: f64, height: f64) -> O
         }
     }
 }
+
+/// Set a top-level boolean key (e.g. `start-at-login`) in config source text, keeping comments
+/// and formatting. Adds the key before the first table when it's missing.
+pub fn set_top_level_bool(config_src: &str, key: &str, value: bool) -> Result<String, String> {
+    let mut doc: toml_edit::DocumentMut = config_src
+        .parse()
+        .map_err(|e: toml_edit::TomlError| e.to_string())?;
+    match doc.get_mut(key) {
+        Some(item) if item.is_value() => {
+            let decor = item.as_value().map(|v| v.decor().clone());
+            *item = toml_edit::value(value);
+            if let (Some(decor), Some(v)) = (decor, item.as_value_mut()) {
+                *v.decor_mut() = decor;
+            }
+        }
+        Some(_) => return Err(format!("'{key}' isn't a plain value")),
+        None => {
+            doc.insert(key, toml_edit::value(value));
+        }
+    }
+    Ok(doc.to_string())
+}

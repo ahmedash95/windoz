@@ -1174,3 +1174,29 @@ fn windoz_memory_features_default_on() {
         "table without `enabled` keeps the default"
     );
 }
+
+#[test]
+fn set_top_level_bool_keeps_comments_and_layout() {
+    let src = "# my config\nconfig-version = 2\n\n# Start at login\nstart-at-login = false # inline\n\n[mode.main.binding]\n    alt-1 = 'workspace 1'\n";
+    let out = set_top_level_bool(src, "start-at-login", true).unwrap();
+    assert_eq!(
+        out,
+        src.replace("start-at-login = false", "start-at-login = true")
+    );
+    assert!(parse_config(&out).config.start_at_login);
+
+    let added = set_top_level_bool(
+        "config-version = 2\n[mode.main.binding]\n",
+        "start-at-login",
+        true,
+    )
+    .unwrap();
+    let parsed = parse_config(&added);
+    assert!(parsed.errors.is_empty(), "{:?}", parsed.errors);
+    assert!(parsed.config.start_at_login);
+
+    let fixture = include_str!("../../../fixtures/user-config/windoz.toml");
+    let on = set_top_level_bool(fixture, "start-at-login", true).unwrap();
+    assert_eq!(on.lines().count(), fixture.lines().count());
+    assert!(parse_config(&on).config.start_at_login);
+}

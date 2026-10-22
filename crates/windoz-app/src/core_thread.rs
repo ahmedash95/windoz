@@ -13,6 +13,7 @@ use windoz_command::SubscribeEvent;
 use windoz_config::ConfigError;
 use windoz_core::{CommandContext, Notice, Output, Wm, WmInit};
 use windoz_ipc::Response;
+use windoz_macos::status_item::WorkspaceEntry;
 use windoz_macos::Platform;
 use windoz_types::{Effect, PlatformEvent, PlatformQuery};
 
@@ -29,6 +30,10 @@ pub enum AppCommand {
     DebugDump,
     /// The watched config file changed on disk (debounced before reloading).
     ConfigFileChanged,
+    /// Run a command as if from the CLI (menu-bar workspace list).
+    RunCommand(Vec<String>),
+    /// Menu "Launch at login": write `start-at-login` into the config file and reload it.
+    SetLaunchAtLogin(bool),
     /// Restore windows, flush state, then ask the main thread to quit.
     Quit,
 }
@@ -37,7 +42,8 @@ pub enum AppCommand {
 #[derive(Debug, Clone)]
 pub enum UiMsg {
     Status {
-        title: String,
+        workspaces: Vec<WorkspaceEntry>,
+        mode: String,
         enabled: bool,
     },
     ConfigErrors(Vec<ConfigError>),
@@ -174,15 +180,6 @@ impl ConfigWatcher {
     }
 }
 
-/// Menu-bar title: `1`, or `1 [service]` outside the main mode.
-pub fn status_title(workspace: &str, mode: &str) -> String {
-    if mode.is_empty() || mode == "main" {
-        workspace.to_string()
-    } else {
-        format!("{workspace} [{mode}]")
-    }
-}
-
 fn panic_message(e: &(dyn std::any::Any + Send)) -> String {
     e.downcast_ref::<&str>()
         .map(|s| s.to_string())
@@ -204,6 +201,7 @@ fn guarded<R>(what: &str, f: impl FnOnce() -> R) -> Option<R> {
 
 struct Core<P: PlatformOps> {
     wm: Wm,
+    home: PathBuf,
     platform: P,
     version: String,
     ui: UnboundedSender<UiMsg>,
@@ -257,6 +255,7 @@ fn run<P: PlatformOps>(setup: CoreSetup<P>) {
 
     let mut core = Core {
         wm,
+        home: home.clone(),
         platform,
         version,
         ui,
@@ -340,13 +339,24 @@ impl<P: PlatformOps> Core<P> {
                     .retain(|s| !s.events.contains(&event) || s.sink.send(json.clone()).is_ok());
             }
             Notice::Status {
-                workspace,
                 mode,
                 enabled,
+                workspaces,
+                ..
             } => {
                 self.enabled = enabled;
+                let workspaces = workspaces
+                    .into_iter()
+                    .map(|w| WorkspaceEntry {
+                        name: w.name,
+                        focused: w.focused,
+                        visible: w.visible,
+                        window_count: w.window_count,
+                    })
+                    .collect();
                 self.send_ui(UiMsg::Status {
-                    title: status_title(&workspace, &mode),
+                    workspaces,
+                    mode,
                     enabled,
                 });
             }
@@ -465,6 +475,19 @@ impl<P: PlatformOps> Core<P> {
                 let text = self.debug_text();
                 self.send_ui(UiMsg::DebugText(text));
             }
+            AppCommand::RunCommand(args) => {
+                let q = self.platform.query();
+                let result = guarded("Wm::run_cli", || {
+                    self.wm.run_cli(&args, CommandContext::default(), q)
+                });
+                if let Some((out, output)) = result {
+                    if out.exit_code != 0 {
+                        tracing::warn!(?args, stderr = %out.stderr, "menu command failed");
+                    }
+                    self.process(output);
+                }
+            }
+            AppCommand::SetLaunchAtLogin(enabled) => self.set_launch_at_login(enabled),
             AppCommand::Quit => self.shutdown(),
         }
     }
@@ -476,6 +499,23 @@ impl<P: PlatformOps> Core<P> {
             tracing::info!("config file changed, reloading");
             self.reload_config();
         }
+    }
+
+    /// The config stays the source of truth: write `start-at-login`, apply it right away, then
+    /// reload so the core's view matches (a reload with errors keeps the old config).
+    fn set_launch_at_login(&mut self, enabled: bool) {
+        let written = paths::ensure_config_file(&self.home)
+            .map_err(|e| e.to_string())
+            .and_then(|path| {
+                let src = std::fs::read_to_string(&path).map_err(|e| e.to_string())?;
+                let out = windoz_config::set_top_level_bool(&src, "start-at-login", enabled)?;
+                std::fs::write(&path, out).map_err(|e| e.to_string())
+            });
+        if let Err(e) = written {
+            tracing::warn!("can't write start-at-login to the config: {e}");
+        }
+        self.apply(vec![Effect::SetStartAtLogin(enabled)]);
+        self.reload_config();
     }
 
     fn reload_config(&mut self) {
@@ -544,12 +584,6 @@ pub fn dry_run() -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn status_titles() {
-        assert_eq!(status_title("1", "main"), "1");
-        assert_eq!(status_title("B", "service"), "B [service]");
-    }
 
     #[test]
     fn persist_is_debounced_and_atomic() {
