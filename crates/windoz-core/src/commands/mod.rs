@@ -442,7 +442,12 @@ impl State {
         q: &dyn PlatformQuery,
     ) -> CommandOutput {
         if windoz_command::is_help_request(args) {
-            let usage = windoz_command::usage(args.first().map(String::as_str)).unwrap_or_default();
+            // `windoz --help` / `windoz -h` (no subcommand) is the top-level help.
+            let name = args
+                .first()
+                .map(String::as_str)
+                .filter(|a| !matches!(*a, "-h" | "--help"));
+            let usage = windoz_command::usage(name).unwrap_or_default();
             return CommandOutput {
                 exit_code: SUCC,
                 stdout: usage,

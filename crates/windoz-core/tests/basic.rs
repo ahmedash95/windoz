@@ -1060,3 +1060,23 @@ fn closing_the_focused_window_focuses_the_next_one_natively() {
     assert_ne!(f, 2);
     assert!(h.effects.contains(&Effect::FocusWindow { id: f }));
 }
+
+#[test]
+fn top_level_help_flags_print_the_command_list() {
+    let mut h = Harness::with_config(USER_CONFIG);
+    h.start(vec![laptop()], vec![], vec![], None);
+    for flag in ["--help", "-h"] {
+        let out = h.cli(flag);
+        assert_eq!(out.exit_code, 0, "{flag}");
+        assert!(
+            out.stdout.starts_with("USAGE: windoz"),
+            "{flag}: {:?}",
+            out.stdout
+        );
+        assert!(out.stdout.contains("layout-preset"), "{flag}");
+    }
+    assert!(h
+        .cli("workspace --help")
+        .stdout
+        .starts_with("USAGE: workspace"));
+}
