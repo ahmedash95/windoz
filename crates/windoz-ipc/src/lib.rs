@@ -51,7 +51,8 @@ pub enum Reply {
 const MAX_FRAME: u32 = 64 * 1024 * 1024;
 
 pub fn write_frame<W: Write, T: Serialize>(w: &mut W, msg: &T) -> io::Result<()> {
-    let body = serde_json::to_vec(msg).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
+    let body =
+        serde_json::to_vec(msg).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
     w.write_all(&(body.len() as u32).to_be_bytes())?;
     w.write_all(&body)?;
     w.flush()
@@ -62,7 +63,10 @@ pub fn read_frame<R: Read, T: for<'de> Deserialize<'de>>(r: &mut R) -> io::Resul
     r.read_exact(&mut len)?;
     let len = u32::from_be_bytes(len);
     if len > MAX_FRAME {
-        return Err(io::Error::new(io::ErrorKind::InvalidData, "frame too large"));
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "frame too large",
+        ));
     }
     let mut body = vec![0u8; len as usize];
     r.read_exact(&mut body)?;

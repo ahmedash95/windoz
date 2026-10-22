@@ -34,7 +34,12 @@ pub struct Rect {
 
 impl Rect {
     pub const fn new(x: f64, y: f64, width: f64, height: f64) -> Self {
-        Self { x, y, width, height }
+        Self {
+            x,
+            y,
+            width,
+            height,
+        }
     }
     pub fn min_x(&self) -> f64 {
         self.x
@@ -49,7 +54,10 @@ impl Rect {
         self.y + self.height
     }
     pub fn center(&self) -> Point {
-        Point { x: self.x + self.width / 2.0, y: self.y + self.height / 2.0 }
+        Point {
+            x: self.x + self.width / 2.0,
+            y: self.y + self.height / 2.0,
+        }
     }
     pub fn contains(&self, p: Point) -> bool {
         p.x >= self.x && p.x < self.max_x() && p.y >= self.y && p.y < self.max_y()
@@ -204,29 +212,64 @@ pub enum PlatformEvent {
         focused_app: Option<Pid>,
     },
     AppLaunched(AppInfo),
-    AppTerminated { pid: Pid },
-    AppActivated { pid: Pid },
-    AppHidden { pid: Pid },
-    AppShown { pid: Pid },
+    AppTerminated {
+        pid: Pid,
+    },
+    AppActivated {
+        pid: Pid,
+    },
+    AppHidden {
+        pid: Pid,
+    },
+    AppShown {
+        pid: Pid,
+    },
     WindowCreated(WindowInfo),
-    WindowDestroyed { id: WindowId },
+    WindowDestroyed {
+        id: WindowId,
+    },
     /// Focused (key) window changed for reasons outside the core (user clicked, app opened a
     /// window, cmd-tab, …). `None` = an app without windows is focused.
-    FocusChanged { window: Option<WindowId>, pid: Option<Pid> },
+    FocusChanged {
+        window: Option<WindowId>,
+        pid: Option<Pid>,
+    },
     /// A window moved/resized. `mouse_down` = left mouse button held (user drag).
-    WindowFrameChanged { id: WindowId, frame: Rect, mouse_down: bool },
-    WindowMinimized { id: WindowId },
-    WindowDeminimized { id: WindowId },
-    WindowNativeFullscreenChanged { id: WindowId, fullscreen: bool },
-    WindowTitleChanged { id: WindowId, title: String },
+    WindowFrameChanged {
+        id: WindowId,
+        frame: Rect,
+        mouse_down: bool,
+    },
+    WindowMinimized {
+        id: WindowId,
+    },
+    WindowDeminimized {
+        id: WindowId,
+    },
+    WindowNativeFullscreenChanged {
+        id: WindowId,
+        fullscreen: bool,
+    },
+    WindowTitleChanged {
+        id: WindowId,
+        title: String,
+    },
     /// Updated on-screen state for windows (sent after debounce when it changes).
-    OnScreenChanged { on_screen: Vec<WindowId> },
+    OnScreenChanged {
+        on_screen: Vec<WindowId>,
+    },
     MonitorsChanged(Vec<MonitorInfo>),
     /// Left mouse button released, with cursor position. Ends a drag.
-    MouseUp { position: Point },
+    MouseUp {
+        position: Point,
+    },
     /// Mouse moved (only sent while focus-follows-mouse is enabled, throttled).
-    MouseMoved { position: Point },
-    Hotkey { id: HotkeyId },
+    MouseMoved {
+        position: Point,
+    },
+    Hotkey {
+        id: HotkeyId,
+    },
     SystemWillSleep,
     SystemDidWake,
 }
@@ -234,24 +277,49 @@ pub enum PlatformEvent {
 /// Everything the core asks the platform to do. Executed in order.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum Effect {
-    SetFrame { id: WindowId, frame: Rect },
+    SetFrame {
+        id: WindowId,
+        frame: Rect,
+    },
     /// Focus window: activate its app and make it key/main, raise it.
-    FocusWindow { id: WindowId },
+    FocusWindow {
+        id: WindowId,
+    },
     /// Activate an app with no window to focus (empty workspace keeps focus somewhere sane).
-    FocusApp { pid: Pid },
-    RaiseWindow { id: WindowId },
-    CloseWindow { id: WindowId },
-    QuitApp { pid: Pid },
-    MinimizeWindow { id: WindowId },
-    SetNativeFullscreen { id: WindowId, fullscreen: bool },
-    UnhideApp { pid: Pid },
-    WarpMouse { position: Point },
+    FocusApp {
+        pid: Pid,
+    },
+    RaiseWindow {
+        id: WindowId,
+    },
+    CloseWindow {
+        id: WindowId,
+    },
+    QuitApp {
+        pid: Pid,
+    },
+    MinimizeWindow {
+        id: WindowId,
+    },
+    SetNativeFullscreen {
+        id: WindowId,
+        fullscreen: bool,
+    },
+    UnhideApp {
+        pid: Pid,
+    },
+    WarpMouse {
+        position: Point,
+    },
     /// Replace the full set of registered global hotkeys.
     RegisterHotkeys(Vec<(HotkeyId, Hotkey)>),
     /// Start/stop delivering `MouseMoved` events.
     SetMouseMoveTracking(bool),
     /// Spawn a detached process. `argv[0]` is resolved via PATH from `env`.
-    Exec { argv: Vec<String>, env: Vec<(String, String)> },
+    Exec {
+        argv: Vec<String>,
+        env: Vec<(String, String)>,
+    },
     /// `volume` command
     Volume(VolumeAction),
     SetStartAtLogin(bool),
