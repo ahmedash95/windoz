@@ -1,7 +1,11 @@
+use std::cell::RefCell;
 use std::rc::Rc;
 use std::time::Duration;
 
-use gpui::{div, prelude::*, px, Context, FontWeight, SharedString, Window};
+use gpui::{
+    canvas, div, prelude::*, px, Bounds, Context, FontWeight, Pixels, SharedString, Window,
+};
+use windoz_macos::drag_icon::AppIconDrag;
 
 use super::{button, AppCallback, Theme, TITLEBAR_HEIGHT};
 
@@ -21,6 +25,8 @@ pub struct AccessibilityHooks {
 pub struct AccessibilityView {
     hooks: AccessibilityHooks,
     ticks: usize,
+    /// Native draggable app icon laid over the drag tile (GPUI can't drag to other apps).
+    drag: Rc<RefCell<Option<AppIconDrag>>>,
 }
 
 impl AccessibilityView {
@@ -45,8 +51,77 @@ impl AccessibilityView {
             }
         })
         .detach();
-        Self { hooks, ticks: 0 }
+        Self {
+            hooks,
+            ticks: 0,
+            drag: Rc::new(RefCell::new(None)),
+        }
     }
+}
+
+/// GPUI's NSView for `window`, for overlaying native views.
+fn native_view(window: &Window) -> Option<*mut std::ffi::c_void> {
+    use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+    let handle = HasWindowHandle::window_handle(window).ok()?;
+    match handle.as_raw() {
+        RawWindowHandle::AppKit(appkit) => Some(appkit.ns_view.as_ptr()),
+        _ => None,
+    }
+}
+
+/// Empty slot the native icon view is placed over, following the slot's layout bounds.
+fn icon_slot(drag: Rc<RefCell<Option<AppIconDrag>>>, size: Pixels) -> impl IntoElement {
+    canvas(
+        |_, _, _| (),
+        move |bounds: Bounds<Pixels>, (), window, _| {
+            let mut slot = drag.borrow_mut();
+            if slot.is_none() {
+                *slot = native_view(window).and_then(AppIconDrag::attach);
+            }
+            if let Some(view) = slot.as_ref() {
+                view.set_frame(windoz_types::Rect::new(
+                    f64::from(f32::from(bounds.origin.x)),
+                    f64::from(f32::from(bounds.origin.y)),
+                    f64::from(f32::from(bounds.size.width)),
+                    f64::from(f32::from(bounds.size.height)),
+                ));
+            }
+        },
+    )
+    .flex_none()
+    .size(size)
+}
+
+fn drag_tile(drag: Rc<RefCell<Option<AppIconDrag>>>, theme: &Theme) -> impl IntoElement {
+    div()
+        .flex()
+        .items_center()
+        .gap(px(16.))
+        .p(px(14.))
+        .rounded(px(10.))
+        .border_1()
+        .border_dashed()
+        .border_color(theme.accent)
+        .bg(theme.surface)
+        .child(icon_slot(drag, px(64.)))
+        .child(
+            div()
+                .flex()
+                .flex_col()
+                .flex_1()
+                .min_w(px(0.))
+                .gap(px(4.))
+                .child(
+                    div()
+                        .text_sm()
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .child("Drag windoz into the Accessibility list"),
+                )
+                .child(div().text_xs().text_color(theme.muted).child(
+                    "Open System Settings, then drag this icon onto the list of apps. \
+                     Already listed? Just turn it on.",
+                )),
+        )
 }
 
 fn step(n: &'static str, text: &'static str, theme: &Theme) -> impl IntoElement {
@@ -68,7 +143,14 @@ fn step(n: &'static str, text: &'static str, theme: &Theme) -> impl IntoElement 
                 .font_weight(FontWeight::BOLD)
                 .child(n),
         )
-        .child(div().text_sm().text_color(theme.text).child(text))
+        .child(
+            div()
+                .flex_1()
+                .min_w(px(0.))
+                .text_sm()
+                .text_color(theme.text)
+                .child(text),
+        )
 }
 
 impl Render for AccessibilityView {
@@ -106,9 +188,14 @@ impl Render for AccessibilityView {
                             .border_1()
                             .border_color(theme.border)
                             .child(step("1", "Click Open System Settings below.", &theme))
-                            .child(step("2", "Under Privacy & Security → Accessibility, turn on windoz.", &theme))
+                            .child(step(
+                                "2",
+                                "Drag the windoz icon below into Privacy & Security → Accessibility, or turn windoz on if it's listed.",
+                                &theme,
+                            ))
                             .child(step("3", "Come back here. windoz starts on its own once access is granted.", &theme)),
                     )
+                    .child(drag_tile(self.drag.clone(), &theme))
                     .child(div().text_xs().text_color(theme.muted).child(
                         "Already listed and turned on? A rebuilt app with a different signature isn't recognized: \
                          remove windoz with − and add it again.",

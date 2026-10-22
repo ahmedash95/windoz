@@ -205,7 +205,7 @@ pub fn show_accessibility_setup(cx: &mut App, hooks: AccessibilityHooks) {
     }
     let opts = dialog_options(
         "windoz: Accessibility access",
-        gpui::size(px(560.), px(400.)),
+        gpui::size(px(560.), px(520.)),
         cx,
     );
     match cx.open_window(opts, |_, cx| cx.new(|cx| AccessibilityView::new(hooks, cx))) {
