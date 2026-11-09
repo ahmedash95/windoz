@@ -83,6 +83,12 @@ pub fn window_layer(id: WindowId) -> Option<i64> {
         .map(|w| w.layer)
 }
 
+/// The WindowServer still has this window (closed windows disappear from it). Unlike AX, this
+/// never waits on the app.
+pub fn exists(id: WindowId) -> bool {
+    window_layer(id).is_some()
+}
+
 /// `kCGWindowIsOnscreen` of one window, layer 0 only (same rule as `on_screen_layer0`).
 pub fn is_on_screen(id: WindowId) -> bool {
     list(CGWindowListOption::OptionIncludingWindow, id)

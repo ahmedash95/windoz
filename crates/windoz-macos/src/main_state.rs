@@ -205,10 +205,8 @@ pub fn install(shared: Arc<Shared>, mtm: MainThreadMarker, initial_monitors: Vec
     observe(
         &ws_center,
         unsafe { NSWorkspaceDidWakeNotification },
-        Box::new(move |_| {
-            s.send(PlatformEvent::SystemDidWake);
-            platform::spawn_resync(&s);
-        }),
+        // The core answers with `Effect::Resync`; starting one here too ran two resyncs at once.
+        Box::new(move |_| s.send(PlatformEvent::SystemDidWake)),
     );
     observe(
         &default_center,

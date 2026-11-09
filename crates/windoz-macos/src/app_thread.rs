@@ -39,6 +39,10 @@ const FRAME_COALESCE: Duration = Duration::from_millis(30);
 const OBSERVER_RETRY_FAST: Duration = Duration::from_millis(250);
 const OBSERVER_RETRY_SLOW: Duration = Duration::from_secs(5);
 const OBSERVER_MAX_ATTEMPTS: u32 = 40;
+/// First re-check of a window whose AX element stopped working while the WindowServer still
+/// has it; doubles up to `SUSPECT_RECHECK_MAX`.
+const SUSPECT_RECHECK: Duration = Duration::from_millis(250);
+const SUSPECT_RECHECK_MAX: Duration = Duration::from_secs(5);
 
 const APP_NOTIFICATIONS: &[&str] = &[
     names::WINDOW_CREATED,
@@ -136,6 +140,9 @@ struct AppState {
     dirty_moved: HashSet<WindowId>,
     dirty_resized: HashSet<WindowId>,
     flush_deadline: Option<Instant>,
+    /// Windows whose AX element failed but that the WindowServer still lists: next re-check
+    /// and the delay after it. They stay tracked until the WindowServer drops them.
+    suspects: HashMap<WindowId, (Instant, Duration)>,
     stop: bool,
 }
 
@@ -245,6 +252,7 @@ fn run(
         dirty_moved: HashSet::new(),
         dirty_resized: HashSet::new(),
         flush_deadline: None,
+        suspects: HashMap::new(),
         stop: false,
     };
     STATE.with(|c| *c.borrow_mut() = Some(state));
@@ -282,6 +290,9 @@ impl AppState {
         if self.observer.is_none() && self.observer_attempts < OBSERVER_MAX_ATTEMPTS {
             t = t.min(self.next_observer_attempt.saturating_duration_since(now));
         }
+        if let Some((at, _)) = self.suspects.values().min_by_key(|(at, _)| *at) {
+            t = t.min(at.saturating_duration_since(now));
+        }
         t.as_secs_f64().max(0.001)
     }
 
@@ -290,6 +301,7 @@ impl AppState {
         if self.flush_deadline.is_some_and(|d| d <= now) {
             self.flush_frames();
         }
+        self.recheck_suspects(now);
         if self.observer.is_none()
             && self.observer_attempts < OBSERVER_MAX_ATTEMPTS
             && self.next_observer_attempt <= now
@@ -516,6 +528,7 @@ impl AppState {
     }
 
     fn remove_window(&mut self, id: WindowId) {
+        self.suspects.remove(&id);
         let Some(w) = self.windows.remove(&id) else {
             return;
         };
@@ -533,6 +546,96 @@ impl AppState {
         tracing::debug!(pid = self.pid, id, "window destroyed");
         self.shared.send(PlatformEvent::WindowDestroyed { id });
         self.shared.poke_on_screen();
+    }
+
+    /// A tracked window's AX element stopped working. Only forget the window when the
+    /// WindowServer no longer has it: busy apps time out, and apps replace a window's element
+    /// (display changes, wake) while the window itself lives on. Forgetting a live window makes
+    /// it look new when it's rediscovered, which used to put it on the focused workspace.
+    fn lost_element(&mut self, id: WindowId, reason: &str) {
+        if !self.windows.contains_key(&id) {
+            return;
+        }
+        if !cgwindows::exists(id) {
+            self.suspects.remove(&id);
+            tracing::info!(pid = self.pid, id, reason, "window gone");
+            self.remove_window(id);
+            return;
+        }
+        if self.renew_element(id) {
+            self.suspects.remove(&id);
+            tracing::info!(pid = self.pid, id, reason, "window kept: AX element renewed");
+            return;
+        }
+        if !self.suspects.contains_key(&id) {
+            tracing::info!(
+                pid = self.pid,
+                id,
+                reason,
+                "window kept: AX element unusable but the window still exists"
+            );
+            self.suspects
+                .insert(id, (Instant::now() + SUSPECT_RECHECK, SUSPECT_RECHECK));
+        }
+    }
+
+    /// Swap in a working AX element for `id` from the app's `AXWindows`. False when the current
+    /// element works again or none was found.
+    fn renew_element(&mut self, id: WindowId) -> bool {
+        let Ok(els) = self.app.elements(names::WINDOWS) else {
+            return false;
+        };
+        let Some(el) = els.into_iter().find(|e| e.window_id() == Ok(id)) else {
+            return false;
+        };
+        el.set_messaging_timeout(AX_TIMEOUT_SECS);
+        if let Some(obs) = &self.observer {
+            if let Some(old) = self.windows.get(&id) {
+                for n in WINDOW_NOTIFICATIONS {
+                    // SAFETY: valid observer/element; failure (element gone) is fine.
+                    let _ = unsafe { obs.remove_notification(old.el.as_ref(), &cfstr(n)) };
+                }
+            }
+            subscribe(obs, &el, WINDOW_NOTIFICATIONS, id);
+        }
+        if let Some(w) = self.windows.get_mut(&id) {
+            w.el = el;
+        }
+        true
+    }
+
+    fn recheck_suspects(&mut self, now: Instant) {
+        let due: Vec<WindowId> = self
+            .suspects
+            .iter()
+            .filter(|(_, (at, _))| *at <= now)
+            .map(|(id, _)| *id)
+            .collect();
+        for id in due {
+            let works = self
+                .windows
+                .get(&id)
+                .is_some_and(|w| w.el.window_id() == Ok(id));
+            if works || !self.windows.contains_key(&id) {
+                self.suspects.remove(&id);
+                continue;
+            }
+            if !cgwindows::exists(id) {
+                self.suspects.remove(&id);
+                tracing::info!(pid = self.pid, id, "window gone");
+                self.remove_window(id);
+                continue;
+            }
+            if self.renew_element(id) {
+                self.suspects.remove(&id);
+                tracing::info!(pid = self.pid, id, "window kept: AX element renewed");
+                continue;
+            }
+            if let Some((at, delay)) = self.suspects.get_mut(&id) {
+                *delay = (*delay * 2).min(SUSPECT_RECHECK_MAX);
+                *at = now + *delay;
+            }
+        }
     }
 
     /// Positive evidence that a tracked window still exists. Unknown (timeout) counts as alive.
@@ -566,7 +669,7 @@ impl AppState {
                     .collect();
                 for id in gone {
                     if !self.is_alive(id) {
-                        self.remove_window(id);
+                        self.lost_element(id, "missing from AXWindows");
                     }
                 }
             }
@@ -603,7 +706,7 @@ impl AppState {
             Ok(Some(f)) => w.frame = Some(f),
             Ok(None) => {}
             Err(AxErr::InvalidElement) => {
-                self.remove_window(id);
+                self.lost_element(id, "invalid element on refresh");
                 return;
             }
             Err(_) => {}
@@ -673,7 +776,7 @@ impl AppState {
                     .get(&id)
                     .is_some_and(|w| w.el.window_id() == Ok(id));
                 if !alive {
-                    self.remove_window(id);
+                    self.lost_element(id, "destroyed notification");
                 }
             }
             names::MOVED | names::RESIZED => {
@@ -768,7 +871,7 @@ impl AppState {
             }
         }
         for id in gone {
-            self.remove_window(id);
+            self.lost_element(id, "invalid element on move");
         }
     }
 
@@ -788,7 +891,11 @@ impl AppState {
             match set_frame(&w.el, *target) {
                 Ok(()) => {}
                 Err(AxErr::InvalidElement) => {
-                    self.remove_window(*id);
+                    self.lost_element(*id, "invalid element on set frame");
+                    if let Some(w) = self.windows.get(id).filter(|_| !self.suspects.contains_key(id)) {
+                        // Renewed element: write the frame now.
+                        log_err("set frame", *id, set_frame(&w.el, *target));
+                    }
                 }
                 Err(e) => tracing::debug!(id, ?e, "SetFrame failed"),
             }

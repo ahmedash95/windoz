@@ -82,6 +82,15 @@ impl Anchor {
     }
 }
 
+/// Where a window was when it was forgotten, to put it back if the same window shows up again.
+#[derive(Debug, Clone)]
+pub(crate) struct Slot {
+    pub workspace: String,
+    pub anchor: Option<Anchor>,
+    /// Floating frame, for floating windows.
+    pub floating: Option<Rect>,
+}
+
 #[derive(Debug, Clone)]
 pub(crate) struct Win {
     /// Latest state reported by the platform (title, frame, flags).

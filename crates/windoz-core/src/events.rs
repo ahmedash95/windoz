@@ -10,7 +10,7 @@ use windoz_types::{
 };
 
 use crate::commands::Io;
-use crate::model::{Anchor, Place, Win};
+use crate::model::{Anchor, Place, Slot, Win};
 use crate::state::State;
 use crate::Notice;
 
@@ -229,6 +229,10 @@ impl State {
         }
         win.place = Place::Tree;
         self.windows.insert(id, win);
+        if let Some(slot) = self.take_forgotten(id) {
+            self.restore_slot(id, slot);
+            return;
+        }
         let ws = self.live_focus().workspace;
         self.attach_window(id, &ws, kind == WindowKind::Dialog);
         self.sync_window_state(id);
@@ -263,8 +267,107 @@ impl State {
         self.sync_window_state(id);
     }
 
+    /// Max windows `forgotten` keeps.
+    const FORGOTTEN_MAX: usize = 128;
+
+    fn take_forgotten(&mut self, id: WindowId) -> Option<Slot> {
+        let i = self.forgotten.iter().position(|(w, _)| *w == id)?;
+        self.forgotten.remove(i).map(|(_, slot)| slot)
+    }
+
+    /// A window we forgot came back with the same id. Window ids are never reused, so it's the
+    /// same window: macOS only reported it gone (e.g. its app was busy or its accessibility
+    /// element was replaced after a display change). Put it back where it was instead of on
+    /// the focused workspace, and skip new-window rules and app placement: they already ran.
+    fn restore_slot(&mut self, id: WindowId, slot: Slot) {
+        let ws = slot.workspace;
+        self.ensure_ws(&ws);
+        let pos = match slot.anchor {
+            Some(a)
+                if self
+                    .workspaces
+                    .get(&ws)
+                    .is_some_and(|x| x.tree.contains(a.target()) && !x.tree.is_floating(a.target())) =>
+            {
+                a.to_insert()
+            }
+            _ => self.new_tiling_position(&ws),
+        };
+        let Some(win) = self.windows.get_mut(&id) else {
+            return;
+        };
+        win.workspace = Some(ws.clone());
+        win.last_workspace = Some(ws.clone());
+        win.place = Place::Tree;
+        if let Some(frame) = slot.floating {
+            win.last_applied = Some(frame);
+        }
+        let pid = win.info.pid;
+        if let Some(wsr) = self.workspaces.get_mut(&ws) {
+            match slot.floating {
+                Some(frame) => wsr.tree.insert_floating(id, frame),
+                None => wsr.tree.insert_tiling(id, pos),
+            }
+        }
+        self.sync_window_state(id);
+        if slot.floating.is_none() {
+            self.reapply_remembered_preset(&ws);
+        }
+        let app = self.app_key(pid);
+        self.notice(Notice::PlacementLog(format!(
+            "window came back {app} ({id}): -> {ws}"
+        )));
+    }
+
+    /// Where a window sits now, for `forgotten`.
+    fn slot_of(&self, win: &Win) -> Option<Slot> {
+        let ws = win.workspace.clone().or_else(|| win.last_workspace.clone())?;
+        let id = win.id();
+        let tree = self.workspaces.get(&ws).map(|w| &w.tree);
+        match tree {
+            Some(t) if t.contains(id) => {
+                if t.is_floating(id) {
+                    return Some(Slot {
+                        workspace: ws,
+                        anchor: None,
+                        floating: t.floating_frame(id),
+                    });
+                }
+                let order = t.tiling_windows();
+                let i = order.iter().position(|w| *w == id)?;
+                let anchor = if i > 0 {
+                    Some(Anchor::After(order[i - 1]))
+                } else {
+                    order.get(1).map(|n| Anchor::Before(*n))
+                };
+                Some(Slot {
+                    workspace: ws,
+                    anchor,
+                    floating: None,
+                })
+            }
+            // Special states (ghost, minimized, hidden app) keep their own anchor.
+            _ => Some(Slot {
+                workspace: ws,
+                anchor: win.anchor,
+                floating: if win.prev_floating { win.saved_frame } else { None },
+            }),
+        }
+    }
+
     /// Forget a window (destroyed, closed, app quit).
     pub fn remove_window(&mut self, id: WindowId) {
+        if let Some(slot) = self
+            .windows
+            .get(&id)
+            .filter(|w| w.is_managed())
+            .and_then(|w| self.slot_of(w))
+        {
+            if self.forgotten.len() >= Self::FORGOTTEN_MAX {
+                self.forgotten.pop_front();
+            }
+            self.forgotten.push_back((id, slot));
+        }
         let Some(win) = self.windows.remove(&id) else {
             return;
         };

@@ -1,13 +1,13 @@
 //! The core state (`State`) behind `Wm`, plus construction and config loading.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::path::PathBuf;
 
 use windoz_config::{Config, ConfigError};
 use windoz_types::{AppInfo, Effect, HotkeyId, Pid, WindowId};
 
 use crate::memory::Memory;
-use crate::model::{FrozenFocus, Mon, PointKey, Win, Ws};
+use crate::model::{FrozenFocus, Mon, PointKey, Slot, Win, Ws};
 use crate::mouse::Drag;
 use crate::{Notice, Output, WmInit, WorkspaceStatus};
 
@@ -68,6 +68,8 @@ pub(crate) struct State {
     pub hotkeys: HashMap<HotkeyId, (String, usize)>,
 
     pub drag: Option<Drag>,
+    /// Recently removed windows and where they were, newest last (see `register_window`).
+    pub forgotten: VecDeque<(WindowId, Slot)>,
     pub memory: Memory,
 
     /// Effects/notices produced by the running session.
@@ -123,6 +125,7 @@ impl State {
             in_focus_callback: false,
             native_focus: None,
             native_focus_dirty: false,
+            forgotten: VecDeque::new(),
             session_start_focus: None,
             active_app: None,
             hotkey_seq: 0,
