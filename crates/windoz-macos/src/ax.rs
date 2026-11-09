@@ -130,6 +130,11 @@ impl AxElement {
         &self.0
     }
 
+    /// Same AX element (`CFEqual`).
+    pub fn is_same(&self, other: &AxElement) -> bool {
+        *self.0 == *other.0
+    }
+
     pub fn set_messaging_timeout(&self, seconds: f32) {
         // SAFETY: valid element; failure is harmless.
         let e = unsafe { self.0.set_messaging_timeout(seconds) };

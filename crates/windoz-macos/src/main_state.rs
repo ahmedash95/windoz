@@ -20,7 +20,8 @@ use objc2_app_kit::{
     NSWorkspaceWillSleepNotification,
 };
 use objc2_foundation::{
-    NSNotification, NSNotificationCenter, NSNotificationName, NSObjectProtocol,
+    NSDistributedNotificationCenter, NSNotification, NSNotificationCenter, NSNotificationName,
+    NSObjectProtocol, NSString,
 };
 use windoz_types::{Hotkey, HotkeyId, MonitorInfo, PlatformEvent};
 
@@ -82,6 +83,8 @@ pub fn install(shared: Arc<Shared>, mtm: MainThreadMarker, initial_monitors: Vec
     };
     let ws_center = NSWorkspace::sharedWorkspace().notificationCenter();
     let default_center = NSNotificationCenter::defaultCenter();
+    let distributed_center: Retained<NSNotificationCenter> =
+        Retained::into_super(NSDistributedNotificationCenter::defaultCenter());
 
     let mut observe = |center: &Retained<NSNotificationCenter>,
                        name: &NSNotificationName,
@@ -212,6 +215,19 @@ pub fn install(shared: Arc<Shared>, mtm: MainThreadMarker, initial_monitors: Vec
         &default_center,
         unsafe { NSApplicationDidChangeScreenParametersNotification },
         Box::new(move |_| schedule_monitors_check()),
+    );
+    // Locking and unlocking the screen may repair broken Accessibility (see
+    // `PlatformEvent::AccessibilityBroken`); check again then, but only while it's broken.
+    let s = shared.clone();
+    observe(
+        &distributed_center,
+        &NSString::from_str("com.apple.screenIsUnlocked"),
+        Box::new(move |_| {
+            if s.accessibility_broken.load(Ordering::Relaxed) {
+                tracing::info!("screen unlocked: checking macOS Accessibility again");
+                platform::spawn_resync(&s);
+            }
+        }),
     );
 
     // Left mouse up ends drags. Global monitors don't see events aimed at our own windows,

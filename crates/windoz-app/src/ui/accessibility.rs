@@ -124,7 +124,7 @@ fn drag_tile(drag: Rc<RefCell<Option<AppIconDrag>>>, theme: &Theme) -> impl Into
         )
 }
 
-fn step(n: &'static str, text: &'static str, theme: &Theme) -> impl IntoElement {
+pub(super) fn step(n: &'static str, text: &'static str, theme: &Theme) -> impl IntoElement {
     div()
         .flex()
         .gap(px(10.))

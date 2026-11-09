@@ -1,5 +1,5 @@
 //! Opens every GPUI window with fake data: no platform, no window manager, no Accessibility.
-//! `cargo run -p windoz-app --example ui_preview [errors|access|debug|hud|mode|all]`
+//! `cargo run -p windoz-app --example ui_preview [errors|access|broken|debug|hud|mode|all]`
 //! Quits by itself after `WINDOZ_PREVIEW_SECS` seconds (default 8).
 
 use std::rc::Rc;
@@ -46,6 +46,10 @@ fn main() {
                     on_quit: Rc::new(|cx| cx.quit()),
                 },
             );
+        }
+        if all || which == "broken" {
+            let apps = ["Activity Monitor", "Brave Browser", "cmux", "Google Chrome", "Mail", "Notion", "Rex Beta", "Slack", "ZenNotes", "Azure VPN Client", "Finder"];
+            ui::show_accessibility_broken(cx, apps.iter().map(|s| s.to_string()).collect(), Rc::new(|cx| cx.quit()));
         }
         if all || which == "debug" {
             ui::show_debug_windows(

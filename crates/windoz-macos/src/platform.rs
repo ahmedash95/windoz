@@ -74,11 +74,13 @@ pub fn untrack_app(shared: &Arc<Shared>, pid: Pid, emit: bool) {
 }
 
 /// Ask every tracked app for its windows and assemble a `Snapshot`.
+/// Also returns the names of the apps whose `AXWindows` listed the app itself, when that
+/// points at macOS Accessibility being broken (see `accessibility_looks_broken`).
 pub fn collect_snapshot(
     shared: &Arc<Shared>,
     monitors: Vec<MonitorInfo>,
     apps: Vec<AppInfo>,
-) -> PlatformEvent {
+) -> (PlatformEvent, Option<Vec<String>>) {
     let (tx, rx) = crossbeam_channel::unbounded::<AppScan>();
     let pids: Vec<Pid> = lock(&shared.apps).keys().copied().collect();
     let mut waiting = 0;
@@ -114,6 +116,22 @@ pub fn collect_snapshot(
     }
     drop(rx);
 
+    let listed = scans.values().filter(|s| s.listed_any).count();
+    let lists_itself: Vec<Pid> = scans
+        .values()
+        .filter(|s| s.lists_itself)
+        .map(|s| s.pid)
+        .collect();
+    let broken = accessibility_looks_broken(listed, lists_itself.len()).then(|| {
+        let mut names: Vec<String> = apps
+            .iter()
+            .filter(|a| lists_itself.contains(&a.pid))
+            .map(|a| a.name.clone())
+            .collect();
+        names.sort_unstable_by_key(|n| n.to_lowercase());
+        names
+    });
+
     let frontmost = shared.frontmost_pid.load(Ordering::Relaxed);
     let focused_app = (frontmost > 0).then_some(frontmost);
     let focused_window = focused_app
@@ -133,12 +151,41 @@ pub fn collect_snapshot(
         .into_iter()
         .filter(|a| lock(&shared.apps).contains_key(&a.pid))
         .collect();
-    PlatformEvent::Snapshot {
+    let snapshot = PlatformEvent::Snapshot {
         monitors,
         apps,
         windows,
         focused_window,
         focused_app,
+    };
+    (snapshot, broken)
+}
+
+/// Several apps answering `AXWindows` with themselves means macOS Accessibility itself is
+/// broken, not one odd app: at least two, and at least half of the apps that listed anything.
+/// Seen on macOS 26 after a logout without a reboot; only a reboot fixed it.
+fn accessibility_looks_broken(listed: usize, lists_itself: usize) -> bool {
+    lists_itself >= 2 && lists_itself * 2 >= listed
+}
+
+/// Tell the core once when Accessibility breaks, and when it works again.
+fn report_accessibility(shared: &Shared, broken: Option<Vec<String>>) {
+    match broken {
+        Some(apps) => {
+            if !shared.accessibility_broken.swap(true, Ordering::Relaxed) {
+                tracing::warn!(
+                    ?apps,
+                    "macOS Accessibility is broken: apps list themselves instead of their windows, so windoz sees no windows. Restarting the Mac fixes it."
+                );
+                shared.send(PlatformEvent::AccessibilityBroken { apps });
+            }
+        }
+        None => {
+            if shared.accessibility_broken.swap(false, Ordering::Relaxed) {
+                tracing::info!("macOS Accessibility reports windows again");
+                shared.send(PlatformEvent::AccessibilityRecovered);
+            }
+        }
     }
 }
 
@@ -189,8 +236,9 @@ pub fn sync_and_snapshot(shared: &Arc<Shared>, ms: MainSnapshot) {
         // Its windows are reported through the snapshot request below.
         track_app(shared, app, None);
     }
-    let snapshot = collect_snapshot(shared, ms.monitors, running.into_values().collect());
+    let (snapshot, broken) = collect_snapshot(shared, ms.monitors, running.into_values().collect());
     shared.events.send_snapshot(snapshot);
+    report_accessibility(shared, broken);
 }
 
 pub fn spawn_resync(shared: &Arc<Shared>) {
@@ -249,5 +297,30 @@ pub fn rescan_all(shared: &Arc<Shared>) {
     let pids: Vec<Pid> = lock(&shared.apps).keys().copied().collect();
     for pid in pids {
         shared.send_to_app(pid, AppCmd::Scan { reply: None });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::accessibility_looks_broken;
+
+    #[test]
+    fn one_odd_app_is_not_broken_accessibility() {
+        assert!(!accessibility_looks_broken(12, 1));
+        assert!(!accessibility_looks_broken(1, 1));
+    }
+
+    #[test]
+    fn most_apps_listing_themselves_is_broken_accessibility() {
+        // 2026-11-09: 11 of the 13 apps that listed anything answered with themselves.
+        assert!(accessibility_looks_broken(13, 11));
+        assert!(accessibility_looks_broken(2, 2));
+        assert!(accessibility_looks_broken(4, 2));
+    }
+
+    #[test]
+    fn a_few_apps_among_many_healthy_ones_is_not_broken() {
+        assert!(!accessibility_looks_broken(10, 2));
+        assert!(!accessibility_looks_broken(0, 0));
     }
 }

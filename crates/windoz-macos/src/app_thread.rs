@@ -143,6 +143,8 @@ struct AppState {
     /// Windows whose AX element failed but that the WindowServer still lists: next re-check
     /// and the delay after it. They stay tracked until the WindowServer drops them.
     suspects: HashMap<WindowId, (Instant, Duration)>,
+    /// `AXWindows` listed the app element itself (logged once per app).
+    lists_itself: bool,
     stop: bool,
 }
 
@@ -253,6 +255,7 @@ fn run(
         dirty_resized: HashSet::new(),
         flush_deadline: None,
         suspects: HashMap::new(),
+        lists_itself: false,
         stop: false,
     };
     STATE.with(|c| *c.borrow_mut() = Some(state));
@@ -653,10 +656,17 @@ impl AppState {
     fn scan(&mut self, reply: Option<Sender<AppScan>>) {
         let emit = reply.is_none();
         let focused = self.focused_window_id();
+        let mut listed_any = false;
+        let mut lists_itself = false;
         match self.app.elements(names::WINDOWS) {
             Ok(els) => {
+                listed_any = !els.is_empty();
                 let mut seen = HashSet::new();
                 for el in els {
+                    if el.is_same(&self.app) {
+                        lists_itself = true;
+                        continue;
+                    }
                     let Ok(id) = el.window_id() else { continue };
                     seen.insert(id);
                     self.register(el, id, emit, focused);
@@ -675,6 +685,17 @@ impl AppState {
             }
             Err(e) => tracing::debug!(pid = self.pid, ?e, "reading AXWindows failed"),
         }
+        if lists_itself != self.lists_itself {
+            self.lists_itself = lists_itself;
+            if lists_itself {
+                tracing::warn!(
+                    pid = self.pid,
+                    "AXWindows lists the app itself instead of its windows: macOS Accessibility is returning bad data"
+                );
+            } else {
+                tracing::info!(pid = self.pid, "AXWindows lists real windows again");
+            }
+        }
         let Some(reply) = reply else { return };
         let on_screen = cgwindows::on_screen_layer0();
         let ids: Vec<WindowId> = self.windows.keys().copied().collect();
@@ -689,6 +710,8 @@ impl AppState {
             pid: self.pid,
             windows,
             focused,
+            listed_any,
+            lists_itself,
         }) {
             // The snapshot gave up waiting for us: report the windows incrementally instead.
             for w in late.0.windows {

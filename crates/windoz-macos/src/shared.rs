@@ -85,6 +85,12 @@ pub struct AppScan {
     pub pid: Pid,
     pub windows: Vec<WindowInfo>,
     pub focused: Option<WindowId>,
+    /// `AXWindows` had at least one entry.
+    pub listed_any: bool,
+    /// `AXWindows` held the application element itself instead of windows. macOS does this
+    /// for every app when its Accessibility service is broken (seen after a logout without a
+    /// reboot), and windoz then can't see any window.
+    pub lists_itself: bool,
 }
 
 /// Wakes an app thread's CFRunLoop so it drains its command channel.
@@ -135,6 +141,8 @@ pub struct Shared {
     /// A new window was seen while the left mouse button was down (tab drag-out); rescan on
     /// mouse up.
     pub deferred_windows: AtomicBool,
+    /// The last snapshot found macOS Accessibility broken (and reported it).
+    pub accessibility_broken: AtomicBool,
     pub stopped: AtomicBool,
 }
 
@@ -149,6 +157,7 @@ impl Shared {
             last_on_screen: Mutex::new(None),
             onscreen_tx: Mutex::new(None),
             deferred_windows: AtomicBool::new(false),
+            accessibility_broken: AtomicBool::new(false),
             stopped: AtomicBool::new(false),
         }
     }

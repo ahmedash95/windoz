@@ -118,6 +118,10 @@ impl State {
             PlatformEvent::Hotkey { id } => {
                 self.handle_hotkey(id, q);
             }
+            PlatformEvent::AccessibilityBroken { apps } => {
+                self.notice(Notice::AccessibilityBroken { apps });
+            }
+            PlatformEvent::AccessibilityRecovered => self.notice(Notice::AccessibilityRecovered),
             PlatformEvent::SystemWillSleep => {}
             PlatformEvent::SystemDidWake => self.effect(Effect::Resync),
         }

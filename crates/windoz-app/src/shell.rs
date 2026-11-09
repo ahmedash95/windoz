@@ -184,6 +184,10 @@ fn handle_ui(cx: &mut App, msg: UiMsg) {
         UiMsg::VolumeHud { level, muted } => ui::show_hud(cx, HudContent::Volume { level, muted }),
         UiMsg::ModeHud(mode) => ui::show_hud(cx, HudContent::Mode(mode)),
         UiMsg::DebugText(text) => ui::set_debug_text(cx, text),
+        UiMsg::AccessibilityBroken(apps) => {
+            ui::show_accessibility_broken(cx, apps, Rc::new(request_quit));
+        }
+        UiMsg::AccessibilityRecovered => ui::close_accessibility_broken(cx),
         UiMsg::Menu(action) => on_menu(cx, action),
         UiMsg::Quit => final_quit(cx),
         UiMsg::CoreDied(msg) => {

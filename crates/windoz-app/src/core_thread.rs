@@ -55,6 +55,10 @@ pub enum UiMsg {
     },
     ModeHud(String),
     DebugText(String),
+    /// macOS Accessibility is broken: explain it and ask for a restart. Affected app names.
+    AccessibilityBroken(Vec<String>),
+    /// Accessibility works again: close that window.
+    AccessibilityRecovered,
     /// From the status item's menu (sent by the main thread itself).
     Menu(windoz_macos::status_item::MenuAction),
     /// The core finished shutting down (windows restored): stop the platform and exit.
@@ -374,6 +378,10 @@ impl<P: PlatformOps> Core<P> {
             Notice::VolumeHud { level, muted } => self.send_ui(UiMsg::VolumeHud { level, muted }),
             Notice::ModeHud(mode) => self.send_ui(UiMsg::ModeHud(mode)),
             Notice::WatchConfig(path) => self.watch_config(path),
+            Notice::AccessibilityBroken { apps } => {
+                self.send_ui(UiMsg::AccessibilityBroken(apps));
+            }
+            Notice::AccessibilityRecovered => self.send_ui(UiMsg::AccessibilityRecovered),
             Notice::PlacementLog(line) => {
                 tracing::info!(target: "windoz::placement", "{line}");
                 self.placement.append(&line);

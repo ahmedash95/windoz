@@ -83,6 +83,11 @@ pub enum Notice {
     WatchConfig(Option<PathBuf>),
     /// Append a line to ~/Library/Logs/windoz/placement.log (restores, setup changes, moves).
     PlacementLog(String),
+    /// macOS Accessibility is broken (apps list themselves instead of their windows): tell the
+    /// user to restart the Mac.
+    AccessibilityBroken { apps: Vec<String> },
+    /// Accessibility works again: close that warning.
+    AccessibilityRecovered,
 }
 
 /// One workspace in the menu-bar status.

@@ -272,6 +272,15 @@ pub enum PlatformEvent {
     },
     SystemWillSleep,
     SystemDidWake,
+    /// macOS Accessibility returns the app itself where windows belong, for most apps, so no
+    /// window can be managed. Sent once after a snapshot finds it. A reboot fixes it; locking
+    /// and unlocking the screen might (the platform checks again on unlock).
+    AccessibilityBroken {
+        /// Names of the affected apps.
+        apps: Vec<String>,
+    },
+    /// A snapshot after `AccessibilityBroken` found Accessibility working again.
+    AccessibilityRecovered,
 }
 
 /// Everything the core asks the platform to do. Executed in order.

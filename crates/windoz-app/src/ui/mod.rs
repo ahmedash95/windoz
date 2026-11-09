@@ -1,9 +1,11 @@
-//! GPUI windows: config errors, Accessibility setup, volume/mode HUD, debug-windows viewer.
+//! GPUI windows: config errors, Accessibility setup, broken Accessibility, volume/mode HUD,
+//! debug-windows viewer.
 //!
 //! This module only depends on GPUI. The app wires it to the core and the platform through
 //! callbacks, which lets `examples/ui_preview.rs` open every window with fake data.
 
 mod accessibility;
+mod accessibility_broken;
 mod config_errors;
 mod debug_view;
 mod hud;
@@ -17,6 +19,7 @@ use gpui::{
 };
 
 pub use accessibility::{AccessibilityHooks, AccessibilityView};
+pub use accessibility_broken::AccessibilityBrokenView;
 pub use config_errors::{ConfigErrorItem, ConfigErrorView};
 pub use debug_view::DebugView;
 pub use hud::{HudContent, HudView};
@@ -31,6 +34,7 @@ pub struct UiState {
     config_errors: Option<WindowHandle<ConfigErrorView>>,
     debug: Option<WindowHandle<DebugView>>,
     accessibility: Option<WindowHandle<AccessibilityView>>,
+    accessibility_broken: Option<WindowHandle<AccessibilityBrokenView>>,
     hud: Option<WindowHandle<HudView>>,
     hud_generation: u64,
 }
@@ -219,6 +223,48 @@ pub fn show_accessibility_setup(cx: &mut App, hooks: AccessibilityHooks) {
 
 pub(crate) fn close_accessibility_setup(cx: &mut App) {
     if let Some(handle) = state(cx).accessibility.take() {
+        let _ = handle.update(cx, |_, window, _| window.remove_window());
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Broken macOS Accessibility
+
+/// Explain that macOS Accessibility is broken (apps list themselves instead of their windows)
+/// and that a restart fixes it. Updates the window if it's already open.
+pub fn show_accessibility_broken(cx: &mut App, apps: Vec<String>, on_quit: AppCallback) {
+    if let Some(handle) = state(cx).accessibility_broken {
+        let updated = handle.update(cx, |view, window, cx| {
+            view.set_apps(apps.clone());
+            window.activate_window();
+            cx.notify();
+        });
+        if updated.is_ok() {
+            cx.activate(true);
+            return;
+        }
+    }
+    let mut opts = dialog_options(
+        "windoz: macOS isn't reporting windows",
+        gpui::size(px(540.), px(550.)),
+        cx,
+    );
+    // A fixed-size alert; window managers float windows that can't be resized.
+    opts.is_resizable = false;
+    match cx.open_window(opts, |_, cx| {
+        cx.new(|_| AccessibilityBrokenView::new(apps, on_quit))
+    }) {
+        Ok(handle) => {
+            state(cx).accessibility_broken = Some(handle);
+            cx.activate(true);
+        }
+        Err(e) => tracing::error!("can't open the broken Accessibility window: {e:#}"),
+    }
+}
+
+/// Close the broken-Accessibility window (Accessibility works again).
+pub fn close_accessibility_broken(cx: &mut App) {
+    if let Some(handle) = state(cx).accessibility_broken.take() {
         let _ = handle.update(cx, |_, window, _| window.remove_window());
     }
 }
