@@ -52,7 +52,7 @@ fn main() {
         core_ready: core_ready.clone(),
         version: VERSION.into(),
     };
-    if let Err(e) = server::spawn(listener, server_cfg) {
+    if let Err(e) = server::spawn(listener, socket.clone(), server_cfg) {
         tracing::error!("can't start the socket server: {e}");
         std::process::exit(1);
     }

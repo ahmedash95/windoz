@@ -72,8 +72,37 @@ pub struct ServerConfig {
     pub version: String,
 }
 
-pub fn spawn(listener: UnixListener, cfg: ServerConfig) -> io::Result<std::thread::JoinHandle<()>> {
+/// How often the socket file is checked. macOS's daily cleanup deletes `/tmp` files older than
+/// three days, our socket included, which cut the CLI off from a long-running windoz.
+const SOCKET_CHECK: Duration = Duration::from_secs(60);
+
+/// Serve `listener`, and bind `path` again whenever its socket file disappears.
+pub fn spawn(
+    listener: UnixListener,
+    path: std::path::PathBuf,
+    cfg: ServerConfig,
+) -> io::Result<std::thread::JoinHandle<()>> {
     let cfg = Arc::new(cfg);
+    let accept = spawn_accept(listener, cfg.clone())?;
+    std::thread::Builder::new()
+        .name("windoz-socket-watch".into())
+        .spawn(move || loop {
+            std::thread::sleep(SOCKET_CHECK);
+            if path.exists() {
+                continue;
+            }
+            match bind(&path).and_then(|l| spawn_accept(l, cfg.clone())) {
+                Ok(_) => tracing::info!("socket {} was deleted; listening again", path.display()),
+                Err(e) => tracing::warn!("can't re-create socket {}: {e}", path.display()),
+            }
+        })?;
+    Ok(accept)
+}
+
+fn spawn_accept(
+    listener: UnixListener,
+    cfg: Arc<ServerConfig>,
+) -> io::Result<std::thread::JoinHandle<()>> {
     std::thread::Builder::new()
         .name("windoz-server".into())
         .spawn(move || {
@@ -276,6 +305,7 @@ mod tests {
         let ready = Arc::new(AtomicBool::new(false));
         spawn(
             bind(&path).unwrap(),
+            path.clone(),
             ServerConfig {
                 requests: tx,
                 core_ready: ready.clone(),
