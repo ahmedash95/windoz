@@ -4,7 +4,7 @@ members = ["crates/*", "xtask"]
 default-members = ["crates/windoz-types", "crates/windoz-tree", "crates/windoz-core", "crates/windoz-command", "crates/windoz-config", "crates/windoz-ipc"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "MIT"
 
