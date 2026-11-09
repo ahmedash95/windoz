@@ -404,28 +404,53 @@ const READY_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(15);
 fn deploy() -> Result {
     let app = bundle(true)?;
     let dest = PathBuf::from(DEPLOY_DEST);
-    let was_running = quit_running()?;
+    let parent = dest.parent().unwrap_or(Path::new("/"));
 
-    // Copy next to the destination first so a failed copy never leaves no app at all.
-    let staged = dest.with_extension("app.new");
-    if staged.exists() {
-        std::fs::remove_dir_all(&staged)
-            .map_err(|e| format!("remove {}: {e}", staged.display()))?;
+    if can_write(parent) {
+        // Copy next to the destination first so a failed copy never leaves no app at all.
+        let staged = dest.with_extension("app.new");
+        if staged.exists() {
+            std::fs::remove_dir_all(&staged)
+                .map_err(|e| format!("remove {}: {e}", staged.display()))?;
+        }
+        run(Command::new("ditto").arg(&app).arg(&staged))?;
+        quit_running()?;
+        if dest.exists() {
+            std::fs::remove_dir_all(&dest)
+                .map_err(|e| format!("remove {}: {e}", dest.display()))?;
+        }
+        std::fs::rename(&staged, &dest)
+            .map_err(|e| format!("rename {} -> {}: {e}", staged.display(), dest.display()))?;
+    } else if dest.is_dir() && can_write(&dest) {
+        // Without admin rights (e.g. Privileges.app's grant expired) nothing new can be created
+        // in /Applications, but the bundle itself is ours: update it in place.
+        println!(
+            "==> {} isn't writable; updating {} in place",
+            parent.display(),
+            dest.display()
+        );
+        quit_running()?;
+        let mut src = app.clone().into_os_string();
+        src.push("/");
+        let synced = run(Command::new("rsync")
+            .args(["-a", "--delete"])
+            .arg(&src)
+            .arg(&dest));
+        if let Err(e) = synced {
+            let _ = run(Command::new("open").arg(&dest));
+            return Err(format!("{e}; relaunched the previous windoz"));
+        }
+    } else {
+        return Err(format!(
+            "can't write {} or {} (admin rights needed); windoz was left running",
+            parent.display(),
+            dest.display()
+        ));
     }
-    run(Command::new("ditto").arg(&app).arg(&staged))?;
-    if dest.exists() {
-        std::fs::remove_dir_all(&dest).map_err(|e| format!("remove {}: {e}", dest.display()))?;
-    }
-    std::fs::rename(&staged, &dest)
-        .map_err(|e| format!("rename {} -> {}: {e}", staged.display(), dest.display()))?;
     println!("==> installed {}", dest.display());
-
     run(Command::new("open").arg(&dest))?;
     println!("==> launched {}", dest.display());
     wait_until_ready(&dest.join("Contents/MacOS/windoz"));
-    if !was_running {
-        println!("note: windoz wasn't running before; it is now.");
-    }
     if !has_dev_identity() {
         println!(
             "note: ad-hoc signed, so macOS may ask for Accessibility again. \
@@ -433,6 +458,14 @@ fn deploy() -> Result {
         );
     }
     Ok(())
+}
+
+/// True when a file can be created in `dir`.
+fn can_write(dir: &Path) -> bool {
+    let probe = dir.join(format!(".xtask-write-test-{}", std::process::id()));
+    let ok = std::fs::File::create(&probe).is_ok();
+    let _ = std::fs::remove_file(&probe);
+    ok
 }
 
 fn running_pids() -> Vec<String> {
