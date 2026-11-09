@@ -9,3 +9,4 @@ AeroSpace-compatible tiling window manager for macOS in Rust + GPUI. Design: `PL
 - Before deploying: `cargo test --workspace` and `cargo clippy --workspace --all-targets` must be clean.
 - `WINDOZ_DRY_RUN=1` runs the full stack but only logs effects (no window moves, no hotkeys, no state written), for smoke tests that must not touch the user's windows.
 - Git: commits are authored as `ahmedash95` (repo-local config). Push to `github.com/ahmedash95/windoz` only when asked.
+- Releases (new version, DMG, tag): follow `.claude/skills/release/SKILL.md`.
